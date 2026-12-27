@@ -4,5 +4,5 @@ const traer=async(c,f)=>{let r=await c.match(key(f));if(r)return r;r=await fetch
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{for(const f of base){const r=await traer(c,f);if(!r.ok)throw Error(f)}await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(C),ok=new Set(Object.keys(H).map(key));for(const q of await c.keys())if(!ok.has(q.url))await c.delete(q);for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})()));
 /* el resto se baja de a poco para que ande sin internet */
-let bajando=null;self.addEventListener('message',e=>{if(e.data==='todo')e.waitUntil(bajando=bajando||(async()=>{const c=await caches.open(C);for(const f in H)try{await traer(c,f)}catch(x){break}bajando=null})())});
+let bajando=null;self.addEventListener('message',e=>{if(e.data==='todo')e.waitUntil(bajando=bajando||(async()=>{const c=await caches.open(C),L=Object.keys(H);let mal=0;await Promise.all([1,2,3,4,5,6].map(async()=>{while(L.length&&mal<8)try{await traer(c,L.shift())}catch(x){mal++}}));bajando=null})())});
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(R))return;const f=decodeURIComponent(q.url.slice(R.length).split(/[?#]/)[0])||'index.html';if(H[f])e.respondWith(caches.open(C).then(c=>traer(c,f)))});
