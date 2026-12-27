@@ -3804,7 +3804,7 @@ const V={};let suena=null,pide=0;
 const dec=b=>new Promise((a,r)=>{const p=AC.decodeAudioData(b,a,r);if(p&&p.catch)p.catch(()=>{})});
 kiraVoice=(md,i)=>{if(S.kvoz===false)return;const n=md+i,id=++pide;if(suena){try{suena.stop()}catch(e){}suena=null}
  (async()=>{try{if(!V[n]){const r=await fetch('kira/voz/'+n+'.mp3');if(!r.ok)return;V[n]=await r.arrayBuffer()}
-  if(!AC||AC.state!=='running'){const t=Date.now();while((!AC||AC.state!=='running')&&Date.now()-t<1500)await new Promise(r=>setTimeout(r,60))}
+  if(!AC||AC.state!=='running'){const t=Date.now();while((!AC||AC.state!=='running')&&id===pide&&Date.now()-t<30000)await new Promise(r=>setTimeout(r,60))}
   if(id!==pide||!AC||AC.state!=='running')return;
   const b=V[n] instanceof ArrayBuffer?(V[n]=await dec(V[n].slice(0))):V[n];if(id!==pide)return;
   const s=AC.createBufferSource(),an=AC.createAnalyser(),buf=new Uint8Array(256);an.fftSize=512;s.buffer=b;s.connect(an);an.connect(AC.destination);suena=s;s.start();kTalk=true;
