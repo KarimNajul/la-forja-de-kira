@@ -2698,8 +2698,6 @@ function weekDue(){
 }
 
 /* ---------- puntos y gacha: todo el ropero se desbloquea acá. Los puntos se ganan entrenando; no se compran ---------- */
-/* PRUEBA: muestra en Ajustes los botones para darse puntos. Poner en false antes de publicar */
-const PRUEBA=true;
 const PRZ={halo:{n:'Halo de luz',k:'aura'},chispas:{n:'Lluvia de chispas',k:'aura'},estrellas:{n:'Estrellas',k:'aura'},fuego:{n:'Aura de fuego',k:'aura'},
  noche:{n:'Fondo atardecer',k:'fondo',bg:'#c79be0 0%,#6d4a94 55%,#2c2246 100%'},fragua:{n:'Fondo fragua',k:'fondo',bg:'#e8a35c 0%,#8c4526 55%,#3a1f1a 100%'}};
 const PK_={aura:'ka',fondo:'kf'};
@@ -2748,7 +2746,6 @@ function revelar(R){
    $('#mYes').onclick=()=>{closeModal();VG=false;if(RD)renderRop();else openRop()}}
   $('#mNo').onclick=closeModal};
  const corta=fjCorre(f.querySelector('canvas'),top,ver);f.onclick=ver}
-function gmReset(){S.gm={sp:0,own:[],pit:0,t:0};['kt','kg','kl','ka','kf','kp'].forEach(k=>S[k]='');saveSet();applyKira()}
 function applyKira(){kaiFree();KAIM.forEach(kaiSuelta);KAIM.clear();document.querySelectorAll('canvas.kai').forEach(c=>{c.__f=null});const f=PRZ[S.kf];document.documentElement.style.setProperty('--kbg',f&&f.bg||'#7d879b 0%,#535b6b 55%,#343842 100%');kiraSync();if(view==='vHome')renderHome();if(view==='vLib')renderLib()}
 const auOf=a=>PRZ[a]&&PRZ[a].k==='aura'?' au au-'+a:'';
 const kView=(t,a,f,m)=>{const b=PRZ[f]&&PRZ[f].bg;return `<div class="kview${auOf(a)}" style="background:radial-gradient(circle at 50% 45%,${b||'#7d879b 0%,#535b6b 55%,#343842 100%'})">${kiraSvg(m||'curl').replace('<canvas','<canvas data-kt="'+(t||'')+'"')}</div>`};
@@ -3694,7 +3691,6 @@ function renderSet(){
  <div class="set"><label for="bOn">Sonido del temporizador y del gacha</label><input type="checkbox" class="switch" id="bOn" ${S.beep?'checked':''}></div>
  
  ${N?'<button class="btn sec sm" id="nTest" style="margin-top:10px">Probar notificación</button>':''}
- ${PRUEBA&&gachaOn()?`<h3 style="margin-top:18px">Pruebas del gacha</h3><p class="tag">Solo para probar: no va a estar en la versión final. Tenés <b id="gPn">${pts(chis())}</b>.</p><div class="pbtns"><button class="btn sec sm" id="gP1">+100 puntos</button><button class="btn sec sm" id="gP2">+1000 puntos</button></div><button class="btn sec sm" id="gR" style="margin-top:8px">Empezar el gacha de cero</button>`:''}
  <p class="sect">Niveles</p>
  <p class="tag">Cada ciclo de 4 semanas (${perCycle()} entrenamientos) subís de nivel automáticamente. También lo podés fijar.</p>
  <div class="weeks dk" id="lvSel" style="margin:8px 0">${['Auto',1,2,3].map((x,i)=>`<button class="${(S.lv||0)===i?'on':''}" data-lv="${i}">${i?'Nivel '+x:'Automático'}</button>`).join('')}</div>
@@ -3711,8 +3707,6 @@ function renderSet(){
  if($('#nOn'))$('#nOn').onchange=e=>{S.notif=e.target.checked;saveSet();if(S.notif&&N&&N.askPermission)N.askPermission();toast(S.notif?'Recordatorio activado':'Recordatorio apagado')};
  if($('#nT'))$('#nT').onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.hh=h;S.mm=m||0;saveSet();toast('Aviso a las '+e.target.value)};
  if($('#rOn'))$('#rOn').onchange=e=>{S.rnot=e.target.checked;saveSet();if(S.rnot&&N.askPermission)N.askPermission()};
- if(PRUEBA&&$('#gP1')){const mas=n=>()=>{gm().t=(gm().t||0)+n;saveSet();$('#gPn').textContent=pts(chis());toast('Sumaste '+pts(n)+' de prueba')};$('#gP1').onclick=mas(100);$('#gP2').onclick=mas(1000);
-  $('#gR').onclick=()=>{modal('<h3>¿Empezar el gacha de cero?</h3><p class="tag">Se vuelve a bloquear todo el ropero y se borran los puntos de prueba. Los puntos de tus entrenamientos quedan disponibles otra vez.</p><div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Empezar de cero</button></div>');$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{gmReset();closeModal();renderSet();toast('Gacha en cero')}}}
  $('#bOn').onchange=e=>{S.beep=e.target.checked;saveSet()};
  
  $('#lvSel').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.lv=+b.dataset.lv;saveSet();renderSet();toast(S.lv?'Nivel '+S.lv+' fijado':'Nivel automático: '+level())};
