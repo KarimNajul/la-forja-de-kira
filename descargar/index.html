@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Descargar La Forja de Kira</title>
+<meta name="description" content="App para entrenar en casa o en el gimnasio con Kira.">
+<meta name="theme-color" content="#1d4ed8"><meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#121212;color:#f2f2ee;font:400 17px/1.55 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+main{max-width:460px;margin:auto}
+.cab{display:flex;gap:16px;align-items:center}
+.cab img{width:84px;height:84px;border-radius:20px}
+h1{font-size:1.7rem;line-height:1.15;font-weight:800;text-wrap:balance}
+.cab p,.det{color:#a9a9a2}
+.btn{display:block;margin-top:26px;padding:17px 20px;border-radius:18px;background:#2563eb;color:#fff;font-weight:700;font-size:1.1rem;text-align:center;text-decoration:none}
+.btn.sec{background:#272725}
+.btn:focus-visible{outline:3px solid #7aa7ff;outline-offset:3px}
+.det{font-size:.92rem;margin-top:10px;text-align:center}
+h2{font-size:1.15rem;margin:38px 0 10px}
+ol{padding-left:1.3em}li{margin:7px 0}
+.nota{margin-top:14px;color:#a9a9a2;font-size:.95rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="cab"><img src="../icon-192.png" alt="" width="84" height="84"><div><h1>La Forja de Kira</h1><p>Entrená en casa o en el gimnasio</p></div></div>
+<section id="and">
+<a class="btn" href="https://github.com/KarimNajul/la-forja-de-kira/releases/latest/download/La-Forja-de-Kira.apk">Descargar para Android</a>
+<p class="det">Versión 8.2 · 32 MB · Android 8 o más nuevo</p>
+<h2>Cómo se instala</h2>
+<ol><li>Tocá el botón y esperá a que termine la descarga.</li><li>Abrí el archivo desde la notificación o desde Descargas.</li><li>Si el teléfono avisa que no permite instalar desde el navegador, tocá Configuración, activá el permiso y volvé.</li><li>Tocá Instalar.</li></ol>
+<p class="nota">Si ya la tenés, instalala encima: no perdés tus rutinas ni tu historial.</p>
+</section>
+<section id="ios">
+<h2>¿Tenés iPhone?</h2>
+<ol><li>Abrí la versión para iPhone en Safari.</li><li>Tocá Compartir.</li><li>Elegí Agregar a inicio.</li></ol>
+<a class="btn sec" href="../">Abrir en iPhone</a>
+</section>
+</main>
+<script>
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+const a=document.getElementById('and'),i=document.getElementById('ios');a.before(i);i.querySelector('a').classList.remove('sec');a.querySelector('a').classList.add('sec')}
+</script>
+</body>
+</html>
