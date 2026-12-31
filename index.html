@@ -3026,7 +3026,7 @@ function mkRun(c){
   const put=(d,k,km,o)=>X.push(Object.assign({d:at(d),k,km:r5(km),w:wk},o||{}));
   const alive=d=>at(d)>=c.ini&&at(d)<addD(c.f,-1);
   if(race){
-   const D=sepD(c.dias.filter(alive),2,[dowOf(c.f)]).sort((a,b)=>at(a)<at(b)?-1:1),k=cl(hV*.12,2.5,c.d>=21?7:5);
+   const D=sepD(c.dias.filter(alive),2,[dowOf(c.f)]).sort((a,b)=>at(a)<at(b)?-1:1),k=Math.min(cl(hV*.12,2.5,c.d>=21?7:5),Math.max(hL,3));
    if(st<RST.length)D.forEach(d=>put(d,'cc',0,{st:Math.max(0,st-1)}));else D.forEach((d,j)=>put(d,j===D.length-1&&hV>=12?'prog':'suave',k));
   }else if(st<RST.length){
    const D=[c.largo,...sepD(c.dias.filter(d=>d!==c.largo),Math.min(nd,3)-1,[c.largo])],live=D.filter(alive);
@@ -3043,7 +3043,7 @@ function mkRun(c){
    if(qd>=0&&!cut&&V>=14&&(L>=6||tp>=0)&&i>=(c.km>=25?1:2)){
     const fr=p>0?i/p:1,R=fr<.4?['cuestas','tempo']:c.d<=10?['series','tempo']:c.d===21?['tempo','series','ritmo']:['ritmo','tempo'],k=tp>=0?(c.d<=10?'series':'ritmo'):R[qn++%R.length];
     /* el día exigente nunca es más largo que la corrida larga */
-    const tope=Math.max(tp>=0?hL*.8:L,5.5);
+    const tope=Math.max(tp>=0?hL*.8:L,Math.min(5.5,hL+.9));
     if(k==='cuestas'){let r=cl(Math.round(V/5),5,10);while(r>4&&18/est+r*.3>tope)r--;q={k,r,km:18/est+r*.3}}
     if(k==='series'){const m=fr<.6?2:fr<.8?3:4,a=cl(V*.13,2,7)*est*.8*(tp>=0?.6:1),ks=r=>18/est+r*m/(est*.8)+(r-1)*1.5/est;let r=cl(Math.round(a/m),tp>=0?3:4,m===2?10:7);while(r>3&&ks(r)>tope)r--;q={k,r,m,km:ks(r)}}
     if(k==='tempo'){const a=cl(V*.15,2.5,9)*est*.86,b=a>22&&18/est+20/(est*.86)+2/est<=tope?2:1,kt=m=>18/est+b*m/(est*.86)+(b-1)*2/est;let m=Math.max(10,Math.round(a/b/5)*5);while(m>10&&kt(m)>tope)m-=5;q={k,r:b,m,km:kt(m)}}
@@ -3070,7 +3070,9 @@ function evalRun(c){
  const lar=x=>{let m=0;mkRun(x).forEach(s=>{if(s.k==='carrera'||s.k==='fuerza')return;m=Math.max(m,s.k==='cc'?(s.st>=9?4:s.st>=7?3:2):s.km)});return m},stOf=x=>{const m=lar(x);return m>=RNEED[x.d]-.5?'ok':m>=RFLO[x.d]?'justo':'no'};
  const st=stOf(c),o={st,L:lar(c),sem:Math.max(1,Math.round(difD(c.ini,c.f)/7))};
  if(st!=='ok'){for(let k=1;k<=52;k++){const f=addD(c.f,7*k);if(difD(c.ini,f)>370)break;if(stOf(Object.assign({},c,{f}))==='ok'){o.f=f;break}}
-  for(const d of [21,10,5])if(d<c.d&&stOf(Object.assign({},c,{d}))==='ok'){o.d=d;break}}
+  for(const d of [21,10,5])if(d<c.d&&stOf(Object.assign({},c,{d}))==='ok'){o.d=d;break}
+  /* si nada llega con margen, la distancia más larga que llegue justo */
+  if(!o.d&&o.sem>=6)for(const d of [21,10,5])if(d<c.d&&stOf(Object.assign({},c,{d}))==='justo'){o.d=d;o.dj=1;break}}
  return o;
 }
 
@@ -3228,6 +3230,7 @@ const ZST=['salud','dist','fecha','nivel','dias','meta','sum'],KMS=[[0,'Nada o c
 const hmsI=(p,s)=>`<div class="hmsi">${[['h','h',s?Math.floor(s/3600):''],['m','min',s?Math.floor(s%3600/60):''],['s','seg',s?s%60:'']].map(([k,t,v])=>`<label><input type="number" inputmode="numeric" min="0" max="${k==='h'?12:59}" id="${p}${k}" class="win" value="${v}" placeholder="0">${t}</label>`).join('')}</div>`;
 const hmsV=p=>['h','m','s'].reduce((a,k)=>a*60+Math.max(0,parseInt($('#'+p+k).value,10)||0),0);
 function openWiz(){const c=runOn()?RC():null;RZ={i:0,c:c?Object.assign({},c,{dias:[...c.dias]}):{d:0,f:'',dias:[2,4,0],largo:0,km:-1,lr:-1,t:0,ref:null,str:true,nom:''},ed:!!c,ob:c&&c.t?1:0};if(c){const f=runFit();RZ.c.km=KMS.reduce((a,x)=>Math.abs(x[0]-f.km)<Math.abs(a-f.km)?x[0]:a,99);RZ.c.lr=LRS.reduce((a,x)=>Math.abs(x[0]-f.lr)<Math.abs(a-f.lr)?x[0]:a,99);RZ.i=1}$('#rov').classList.add('open');drawWiz()}
+const fLar=d=>new Date(d+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
 function wizC(){const c=Object.assign({},RZ.c);c.ini=c.ini0=today();if(c.lr<3||c.km===0){c.st=c.lr>=2?3:0;if(c.lr>=4)c.st=5}else c.st=null;if(c.st!=null)c.km=Math.max(c.km,6);if(!RZ.ob){c.t=0}return c}
 function drawWiz(err){
  const {i,c}=RZ,k=ZST[i],opt=(on,a,v,t,s,dis)=>`<button class="opt ${on?'on':''}" data-${a}="${v}" ${dis?'disabled':''}><b>${t}</b>${s?`<span>${s}</span>`:''}</button>`,t=today();
@@ -3235,7 +3238,7 @@ function drawWiz(err){
  const men=S.bd&&ageOf(S.bd)<18;
  if(k==='salud')h+=`<h2>Antes de empezar</h2><div class="box"><b>Consultá a un médico antes si:</b><ul class="rul"><li>Tenés una enfermedad del corazón, presión alta o diabetes.</li><li>Sentís dolor en el pecho o mareos al moverte.</li><li>Estás embarazada o tuviste un parto hace poco.</li><li>Tenés una lesión que te duele al trotar.</li></ul></div><p class="tag" style="margin-top:10px">El plan es una guía general: no reemplaza a un médico ni a un entrenador.</p>`;
  if(k==='dist'){h+=`<h2>¿Qué carrera vas a correr?</h2><div class="opts">${Object.entries(RDI).map(([d,x])=>opt(c.d===+d,'zd',d,x.n,d==='21'?'21,1 km':d==='42'?'42,2 km':'',men&&+d>10)).join('')}</div>${men?'<p class="tag" style="margin-top:8px">Las de 21 y 42 km son para mayores de 18.</p>':''}<label class="wl" for="zN">Nombre de la carrera (opcional)</label><input id="zN" class="win" maxlength="40" value="${esc(c.nom||'')}" placeholder="Ej.: Media Maratón de Mendoza">`;can=!!c.d}
- if(k==='fecha')h+=`<h2>¿Cuándo es?</h2><p class="tag">Cuanto más tiempo tengas, más tranquilo sube el plan.</p><input id="zF" type="date" class="win" aria-label="Fecha de la carrera" min="${addD(t,7)}" max="${addD(t,364)}" value="${c.f||''}">`;
+ if(k==='fecha')h+=`<h2>¿Cuándo es?</h2><p class="tag">Cuanto más tiempo tengas, más tranquilo sube el plan.</p>${RZ.ds?`<div class="box rav"><b>Para ${c.d>=21?'la':'los'} ${RDI[c.d].n.toLowerCase()}</b>Con lo que corrés hoy, elegí una carrera desde el ${fLar(RZ.ds)}.</div>`:''}<input id="zF" type="date" class="win" aria-label="Fecha de la carrera" min="${addD(t,7)}" max="${addD(t,364)}" value="${c.f||''}">`;
  if(k==='nivel'){h+=`<h2>¿Cuánto corrés hoy?</h2><p class="tag">Respondé con lo que venís haciendo este último mes: de acá sale un plan que no te lesione.</p><p class="sect">Por semana</p><div class="opts two">${KMS.map(([v,n])=>opt(c.km===v,'zk',v,n)).join('')}</div>${c.km>=0?`<p class="sect">Tu corrida más larga del mes</p><div class="opts two">${LRS.map(([v,n])=>opt(c.lr===v,'zl',v,n)).join('')}</div>`:''}`;can=c.km>=0&&c.lr>=0}
  if(k==='dias'){h+=`<h2>¿Qué días podés correr?</h2><p class="tag">Entre 2 y 6. Con 3 o 4 alcanza para casi todos.</p><div class="wd">${[1,2,3,4,5,6,0].map(g=>`<button class="${c.dias.includes(g)?'on':''}" data-zw="${g}">${DN[g].slice(0,3)}</button>`).join('')}</div>${c.dias.length?`<p class="sect">¿Qué día hacés la más larga?</p><div class="wd">${[1,2,3,4,5,6,0].filter(g=>c.dias.includes(g)).map(g=>`<button class="${c.largo===g?'on':''}" data-zg="${g}">${DN[g].slice(0,3)}</button>`).join('')}</div>`:''}
   <label class="chk"><input type="checkbox" id="zS" ${c.str?'checked':''}>Sumar 2 días cortos de fuerza para corredores</label><p class="tag">Unos 25 a 35 minutos, con lo que tenés en casa o en el gimnasio. Si lo sacás, seguís con tu rutina en la pestaña Fuerza.</p>`;can=c.dias.length>=2&&c.dias.length<=6&&c.dias.includes(c.largo)}
@@ -3243,9 +3246,10 @@ function drawWiz(err){
   <p class="sect">¿Tenés una marca reciente? <span class="tag">(opcional)</span></p><p class="tag">Con una carrera o un entrenamiento a fondo de los últimos 3 meses te doy ritmos por kilómetro. Sin eso, te guío por cómo te sentís.</p><div class="opts three">${[[0,'No tengo'],[1,'1 km'],[3,'3 km'],[5,'5 km'],[10,'10 km'],[21.1,'21 km']].map(([v,n])=>`<button class="opt chipg ${(RZ.rk!=null?RZ.rk:c.ref?c.ref.k:0)===v?'on':''}" data-zr="${v}"><b>${n}</b></button>`).join('')}</div>${(RZ.rk!=null?RZ.rk:c.ref?c.ref.k:0)?`<label class="wl">Tu tiempo</label>${hmsI('zr',c.ref?c.ref.s:0)}`:''}`;
  if(k==='sum'){
   const x=wizC(),e=evalRun(x),m=mejorT(x,e.sem),P=e.st==='no'?[]:mkRun(x),row=(a,b)=>`<div class="rec"><span>${a}</span><b>${b}</b></div>`,kms=[...new Set(P.map(s=>s.w))].map(w=>P.filter(s=>s.w===w&&s.k!=='carrera'&&s.k!=='fuerza').reduce((a,s)=>a+kmS(s),0));
-  const sug=`${e.d?`<button class="btn sec" data-zq="d${e.d}">Preparar ${RDI[e.d].n} para esa fecha</button>`:''}${e.f?`<button class="btn sec" data-zq="f${e.f}">Buscar una desde el ${fmtDate(e.f)}</button>`:''}`;
-  if(e.st==='no'){h+=`<h2>No llegás a tiempo sin riesgo</h2><p class="tag">En ${e.sem} ${e.sem===1?'semana':'semanas'}, partiendo de lo que corrés hoy, no hay forma segura de preparar ${RDI[x.d].n.toLowerCase()}. Subir más rápido es la forma más común de lesionarse.</p><div class="list" style="margin-top:14px">${sug||'<p class="tag">Probá con más días por semana o una distancia más corta.</p>'}</div>`;can=false}
-  else{h+=`<h2>Tu plan</h2>${e.st==='justo'?`<div class="box rav"><b>Vas con el tiempo justo</b>Vas a llegar, pero conviene ir tranquilo y caminar un rato si hace falta.<div class="list" style="margin-top:8px">${sug}</div></div>`:''}
+  const D0=RDI[x.d].n.toLowerCase(),AR=d=>(d>=21?'la ':'los ')+RDI[d].n.toLowerCase(),op=(q,t,u)=>`<button class="opt" data-zq="${q}"><b>${t}</b><span>${u}</span></button>`,
+   sug=`<div class="opts">${e.d?op('d'+e.d,`Correr ${AR(e.d)} ese mismo día`,`Dejo la fecha como está y te armo el plan para ${AR(e.d)}.${e.dj?' Llegás justo, quizás caminando un rato.':''}`):''}${e.f?op('f'+e.f,`Seguir con ${AR(x.d)}, con más tiempo`,`Te armo el plan para llegar listo el ${fLar(e.f)}.`)+op('p'+e.f,'Elegir otra carrera',`Buscá una carrera de ${D0} que sea después del ${fLar(addD(e.f,-1))} y poné su fecha.`):''}</div>`;
+  if(e.st==='no'){h+=`<h2>Falta poco tiempo para ${AR(x.d)}</h2><p class="tag">Tu carrera es el ${fLar(x.f)}: ${e.sem===1?'falta 1 semana':'faltan '+e.sem+' semanas'}. Con lo que corrés hoy tendrías que subir muy rápido, y así es fácil lesionarse.</p>${e.d||e.f?`<p class="sect">¿Qué querés hacer?</p>${sug}`:'<p class="tag" style="margin-top:14px">Volvé atrás y probá con más días por semana o una distancia más corta.</p>'}`;can=false}
+  else{h+=`<h2>Tu plan</h2>${e.st==='justo'?`<div class="box rav"><b>Vas con el tiempo justo</b>Vas a llegar, pero conviene ir tranquilo y caminar un rato si hace falta.</div>${e.d||e.f?`<p class="sect">Si preferís ir más tranquilo</p>${sug}`:''}`:''}
    <div class="box">${row('Carrera',esc(x.nom||RDI[x.d].n))}${row('Fecha',fmtDate(x.f)+' · '+e.sem+(e.sem===1?' semana':' semanas'))}${row('Corrés',x.dias.length+' días · larga el '+DN[x.largo].toLowerCase())}${row('Fuerza',x.str?fDays(x).map(d=>DN[d].slice(0,3)).join(' y '):'No')}${row('Por semana','de '+kmTxt((dowOf(x.ini)!==1&&kms[1]?kms.slice(1):kms).find(v=>v>0)||0)+' a '+kmTxt(Math.max(...kms)))}${row('Corrida más larga',kmTxt(Math.max(...P.filter(s=>s.k!=='carrera'&&s.k!=='fuerza').map(kmS))))}${x.t?row('Meta',hms(x.t)):''}</div>
    ${m?`<p class="tag" style="margin-top:10px">Según tu marca, hoy harías cerca de ${hms(m.hoy)}. Con este plan, algo como ${hms(m.max)} es razonable. Es una estimación.</p>`:''}
    ${x.t&&m&&x.t<m.max?`<div class="box rav"><b>Tu meta es muy exigente</b>Entrenás igual, pero los ritmos los calculo con ${hms(m.max)} para no pasarte.<div class="pbtns"><button class="btn sec sm" data-zq="t${m.max}">Usar ${hms(m.max)} como meta</button></div></div>`:''}
@@ -3259,10 +3263,11 @@ function keepWiz(){const c=RZ.c;if($('#zN'))c.nom=$('#zN').value.trim();if($('#z
 function clickWiz(e){
  const b=e.target.closest('button');if(!b)return;const c=RZ.c,d=b.dataset;keepWiz();
  if(b.id==='zX')return $('#rov').classList.remove('open');if(b.id==='zB'){RZ.i--;return drawWiz()}
+ if(d.zd||d.zk!=null||d.zl!=null||d.zw)RZ.ds=0;
  if(d.zd)c.d=+d.zd;if(d.zk!=null){c.km=+d.zk;if(c.km===0&&c.lr<0)c.lr=0}if(d.zl!=null)c.lr=+d.zl;if(d.zo!=null)RZ.ob=+d.zo;if(d.zr!=null){RZ.rk=+d.zr;c.ref=null}
  if(d.zw){const g=+d.zw;c.dias=c.dias.includes(g)?c.dias.filter(x=>x!==g):c.dias.concat(g);if(!c.dias.includes(c.largo))c.largo=c.dias.includes(0)?0:c.dias.includes(6)?6:c.dias[c.dias.length-1]}
  if(d.zg)c.largo=+d.zg;
- if(d.zq){const v=d.zq.slice(1);if(d.zq[0]==='d')c.d=+v;if(d.zq[0]==='f')c.f=v;if(d.zq[0]==='t')c.t=+v}
+ if(d.zq){const v=d.zq.slice(1);if(d.zq[0]==='d')c.d=+v;if(d.zq[0]==='f')c.f=v;if(d.zq[0]==='p'){RZ.ds=v;c.f='';RZ.i=ZST.indexOf('fecha');return drawWiz()}if(d.zq[0]==='t')c.t=+v}
  if(b.id==='zN2'){
   const k=ZST[RZ.i],t=today();
   if(k==='fecha'&&(!/^\d{4}-\d\d-\d\d$/.test(c.f)||c.f<addD(t,7)||c.f>addD(t,364)))return drawWiz(!c.f?'Elegí la fecha de la carrera.':c.f<addD(t,7)?'Tiene que faltar al menos una semana.':'Elegí una fecha dentro del próximo año.');
@@ -4200,7 +4205,7 @@ const SPG={
   +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.0</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.1</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
