@@ -520,6 +520,9 @@ header:has(>.adoff:not([hidden])){display:flex;flex-wrap:wrap;align-items:center
 .dobI{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}.dobI svg{width:22px;height:22px;fill:#fff}.dobI .ln{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.dobL .dobI{background:#1f8a55}
 .dobT{flex:1;min-width:0}.dobT b{display:block;font-size:16px;line-height:1.3}.dobT small{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:2px}.dobP{flex:none;white-space:nowrap;font-weight:800;font-size:17px;color:#ffc845}body.lt .dobP{color:#8a5a00}body.lt #dobB{border-color:#b98a1a}
 #dobB:disabled .dobI{opacity:.5}@media(max-width:300px){.dobP{display:none}}
+.chi{font-style:normal;color:#ffc845}body.lt .chi,.toast .chi{color:#b86a00}body.lt .toast .chi,.btn:not(.sec) .chi,.pill.on .chi,body.lt .btn:not(.sec) .chi,body.lt .pill.on .chi{color:#ffc845}.gbt .chi{font-size:15px}.btn:not(.sec) .chi,.pill.on .chi{text-shadow:0 0 3px #0007}
+#prz .obtop{flex-wrap:wrap}#rpG{margin-left:auto}
+#prz .obtop h3{min-width:max-content}
 </style>
 </head>
 <body>
@@ -2166,7 +2169,7 @@ function renderRop(){const el=$('#prz'),va=el.querySelector('.kview canvas'),sc=
  const de=k=>Object.entries(PRZ).filter(([,p])=>p.k===k).map(([id,p])=>[id,p.n]);
  const L=RTB==='ropa'?[['','Original'],...Object.entries(CJ)]:RTB==='pelo'?[['','Azul noche'],...Object.entries(PEL)]:RTB==='gorro'?[['','Sin nada'],...Object.entries(GOR)]:RTB==='lentes'?[['','Sin nada'],...Object.entries(LEN)]:RTB==='aura'?[['','Sin efecto'],...de('aura')]:[['','Original'],...de('fondo')];
  const ic=id=>RTB==='ropa'||RCAB()?mini(id):RTB==='aura'?`<i class="pzi aura${id?' au au-'+id:''}"></i>`:`<i class="pzi fondo" style="background:radial-gradient(circle,${id?PRZ[id].bg:'#7d879b 0%,#535b6b 55%,#343842 100%'})"></i>`;
- el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Ir a las tiradas, tenés ${pts(chis())}">✦ ${desaPend().length?'¡Premio!':mil(chis())+' · Tiradas'}</button></div>
+ el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Tenés ${pts(chis())}. Ir a las tiradas">${desaPend().length?'¡Premio!':pts(chis())}&nbsp;<i class="chi">✦</i></button></div>
  <div class="rvis">${rdVista()}</div>
  <div class="rtabs" role="tablist">${Object.entries(RTABS).map(([k,t])=>`<button class="pill ${RTB===k?'on':''}" role="tab" aria-selected="${RTB===k}" data-rt="${k}">${t}</button>`).join('')}</div>
  <p class="tag">${RTB==='aura'?'Se ve alrededor de Kira en el inicio.':RTB==='fondo'?'Se ve detrás de Kira en los ejercicios.':'Tocá para probárselo. Cuando guardes, lo vas a ver en el inicio y en todos los ejercicios.'}${L.some(([id])=>!has(id))?' Lo que tiene candado lo ganás en las tiradas.':''}</p>
@@ -2899,9 +2902,9 @@ function openPrz(){if(!gachaOn())return;VG=true;$('#prz').innerHTML='';$('#prz')
 const pct=x=>(x>=10||x===0||Number.isInteger(x)?Math.round(x):x.toFixed(1).replace('.',','))+' %';
 function renderPrz(){
  const el=$('#prz'),sc=el.scrollTop;if(!VG||!el.classList.contains('open'))return;const c=chis(),ids=Object.keys(RAR),q=ids.filter(id=>!has(id)).length,P=probs(),n5=Math.min(5,q),alto=faltan(2).length+faltan(3).length,fs=SEGURO-(gl().pit||0);
- el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Tiradas</h3><b class="chn">✦ ${mil(c)}</b></div>
+ el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Chispas</h3><b class="chn">${mil(c)}&nbsp;<i class="chi">✦</i></b></div>
  ${kView(kPuesto(),S.ka,S.kf)}
- ${q?`<div class="pbtns gbt"><button class="btn" id="pzC" ${c<TIRADA?'disabled':''}>1 tirada<small>✦ ${TIRADA}</small></button>${n5>1?`<button class="btn" id="pz5" ${c<n5*TIRADA?'disabled':''}>${n5} tiradas<small>✦ ${n5*TIRADA}</small></button>`:''}</div>
+ ${q?`<div class="pbtns gbt"><button class="btn" id="pzC" ${c<TIRADA?'disabled':''}>1 tirada<small>${TIRADA}&nbsp;<i class="chi">✦</i></small></button>${n5>1?`<button class="btn" id="pz5" ${c<n5*TIRADA?'disabled':''}>${n5} tiradas<small>${n5*TIRADA}&nbsp;<i class="chi">✦</i></small></button>`:''}</div>
  <p class="tag">${c<TIRADA?'Te faltan '+pts(TIRADA-c)+' para una tirada. ':''}Siempre sale algo que no tenés.${alto?fs<=1?' La próxima es épica o legendaria, seguro.':' En '+fs+' tiradas como mucho te toca algo épico o legendario.':''}</p>`:'<p class="tag"><b>¡Tenés todo el ropero de Kira!</b></p>'}
  ${desaCard()}
  <p class="sect">Probabilidad de la próxima tirada</p>
@@ -3399,7 +3402,7 @@ const dobHoy=()=>gl().ad===today();
 function dobPone(o,l,guarda){
  DB=null;const h=$('#dob');if(!h||!adsHay()||!gachaOn()||dobHoy())return;
  const e0=earned();log.push(l);const ep=earned()-e0;log.pop();if(ep<=0)return;DB={o,ep,guarda,t:0};dobDraw()}
-function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="dobL"><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i><span class="dobT"><b>¡Chispas duplicadas!</b><small>Al guardar sumás ${DB.ep*2} chispas</small></span><span class="dobP" aria-hidden="true">${DB.ep*2}&nbsp;✦</span></div>`:`<button id="dobB" ${x?'disabled':''}><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="dobT"><b>Duplicá tus chispas</b><small>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} chispas`}</small></span><span class="dobP" aria-hidden="true">+${DB.ep}&nbsp;✦</span></button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
+function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="dobL"><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i><span class="dobT"><b>¡Chispas duplicadas!</b><small>Al guardar sumás ${DB.ep*2} chispas</small></span><span class="dobP" aria-hidden="true">${DB.ep*2}&nbsp;<i class="chi">✦</i></span></div>`:`<button id="dobB" ${x?'disabled':''}><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="dobT"><b>Duplicá tus chispas</b><small>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} chispas`}</small></span><span class="dobP" aria-hidden="true">+${DB.ep}&nbsp;<i class="chi">✦</i></span></button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
 /* si todavía está cargando, lo espera unos segundos; si se cierra la pantalla, no lo muestra */
 function dobVer(){
  const d=DB;if(!d||d.o.dob||d.t)return;let n=0;dobDraw('Buscando un anuncio…');
@@ -3436,7 +3439,7 @@ function desaCard(){
  if(gachaOn()&&!plusOk())return `<div class="box desa"><div class="dtop"><b>Desafío del mes</b><span class="tag">Plus</span></div><p>Entrená ${DMETA} días en el mes y elegí entre ${DPTS} chispas o un premio común, raro o épico.</p><div class="pbtns"><button class="btn sec" data-de="plus">Ver el Plus</button></div></div>`;
  if(!desaOn())return '';const P=desaPend(),m=P[0]||mesHoy(),n=desaN(m),f=DMETA-n,h=new Date(),q=new Date(h.getFullYear(),h.getMonth()+1,0).getDate()-h.getDate()+1-(diasSer()[today()]>=3?1:0);
  return `<div class="box desa${P.length?' key':''}"><div class="dtop"><b>Desafío de ${mesNom(m)}</b><span class="tag">Plus</span></div>
- ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} chispas ✦</button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
+ ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} chispas&nbsp;<i class="chi">✦</i></button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
  :desaCob(m)?`<p>Ya retiraste el premio de este mes. El próximo desafío empieza el 1.</p>`
  :`<div class="mbar pfl"><i style="width:${Math.min(100,n/DMETA*100)}%"></i></div><p>${n} de ${DMETA} días entrenados.${f<=q?'':' Este mes ya no alcanzan los días: el 1 empieza otro.'}</p><p class="tag">Si llegás, elegís entre ${DPTS} chispas o un premio común, raro o épico. Los legendarios solo salen en las tiradas.</p>`}</div>`}
 /* marca el mes como retirado y entrega en el mismo guardado: nunca se cobra dos veces */
@@ -3454,7 +3457,7 @@ function desaVer(m,id,sc){
  $('#modalIn').scrollTop=0;$('#mNo').onclick=()=>desaElegir(sc);
  $('#mYes').onclick=()=>{if(RAR[id]>2||has(id)||!desaDar(m,g=>{g.own=[...g.own,id]}))return closeModal();renderPrz();revelar([id])}}
 /* aviso al guardar el entrenamiento que completa el desafío */
-const desaAntes=()=>desaOn()?desaN(mesHoy()):DMETA,desaMsg=a=>desaOn()&&a<DMETA&&desaN(mesHoy())>=DMETA&&!desaCob(mesHoy())?' ¡Cumpliste el desafío del mes! Elegí tu premio en Tiradas.':'';
+const desaAntes=()=>desaOn()?desaN(mesHoy()):DMETA,desaMsg=a=>desaOn()&&a<DMETA&&desaN(mesHoy())>=DMETA&&!desaCob(mesHoy())?' ¡Cumpliste el desafío del mes! Elegí tu premio en el Ropero, en Chispas.':'';
 
 /* ---------- implementos y aparatos ---------- */
 function ims(e){return !e?[]:e.im||(e.db?[{t:'db'}]:[])}
@@ -3758,7 +3761,7 @@ function buzz(ms){try{if(N&&N.vibrate)N.vibrate(ms);else if(navigator.vibrate)na
 function say(t){}
 function hush(){}
 const keepOn=v=>{try{N&&N.keep&&N.keep(v)}catch(e){}};
-function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',Math.max(2400,t.length*60))}
+function toast(t){const el=$('#toast');el.innerHTML=esc(t).replace(/ ✦/g,'&nbsp;<i class="chi">✦</i>');el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',Math.max(2400,t.length*60))}
 function syncNative(){
  if(!N)return;
  try{
@@ -4302,7 +4305,7 @@ const SPG={
   +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.8</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.9</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
