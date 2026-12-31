@@ -514,6 +514,7 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
 .rh h2{font-size:clamp(20px,6.4vw,28px)}#modalIn .pbtns .btn{white-space:normal}
 #modalIn .pbtns #vMv{flex-basis:7.5em}
 #rov .on,#onb .opt.on{background-color:#16264d}
+header:has(>.adoff:not([hidden])){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}header:has(>.adoff:not([hidden]))>small{flex:1 0 100%;line-height:1.4}header>.adoff{margin-left:auto}header>.adoff .pill{background:rgba(0,0,0,.28);color:#fff;font-size:13px;white-space:nowrap}.adoff[hidden]{display:none}#dob{margin-top:12px}#dob:empty{display:none}
 </style>
 </head>
 <body>
@@ -528,8 +529,8 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
     <div class="wrap" id="days" style="padding-bottom:0"></div>
     <div class="wrap" id="dayView"></div>
   </section>
-  <section id="vLib" hidden><header><small>Biblioteca y tus rutinas</small><h1>Ejercicios</h1></header><div class="wrap" id="libView"></div></section>
-  <section id="vProg" hidden><header><small>Tu constancia</small><h1>Progreso</h1></header><div class="wrap" id="progView"></div></section>
+  <section id="vLib" hidden><header><small>Biblioteca y tus rutinas</small><h1>Ejercicios</h1><div class="adoff" hidden><button class="pill">Sacar anuncios</button></div></header><div class="wrap" id="libView"></div></section>
+  <section id="vProg" hidden><header><small>Tu constancia</small><h1>Progreso</h1><div class="adoff" hidden><button class="pill">Sacar anuncios</button></div></header><div class="wrap" id="progView"></div></section>
   <section id="vPerf" hidden><header><small>Tus datos y tu evolución</small><h1>Perfil</h1></header><div class="wrap" id="perfView"></div></section>
   <section id="vSet" hidden><header id="setHd"></header><div class="wrap" id="setView"></div></section>
 </div>
@@ -2888,7 +2889,7 @@ const auOf=a=>PRZ[a]&&PRZ[a].k==='aura'?' au au-'+a:'';
 const kView=(t,a,f,m)=>{const b=PRZ[f]&&PRZ[f].bg;return `<div class="kview${auOf(a)}" style="background:radial-gradient(circle at 50% 45%,${b||'#7d879b 0%,#535b6b 55%,#343842 100%'})">${kiraSvg(m||'curl').replace('<canvas','<canvas data-kt="'+(t||'')+'"')}</div>`};
 /* VG: en la misma pantalla se ve el gacha (true) o el ropero (false) */
 let VG=false;
-function openPrz(){if(!gachaOn())return;VG=true;adPre();$('#prz').innerHTML='';$('#prz').classList.add('open');renderPrz();$('#prz').scrollTop=0}
+function openPrz(){if(!gachaOn())return;VG=true;$('#prz').innerHTML='';$('#prz').classList.add('open');renderPrz();$('#prz').scrollTop=0}
 const pct=x=>(x>=10||x===0||Number.isInteger(x)?Math.round(x):x.toFixed(1).replace('.',','))+' %';
 function renderPrz(){
  const el=$('#prz'),sc=el.scrollTop;if(!VG||!el.classList.contains('open'))return;const c=chis(),ids=Object.keys(RAR),q=ids.filter(id=>!has(id)).length,P=probs(),n5=Math.min(5,q),alto=faltan(2).length+faltan(3).length,fs=SEGURO-(gl().pit||0);
@@ -2900,11 +2901,11 @@ function renderPrz(){
  <div class="gpr">${TIER.map((t,i)=>{const T=ids.filter(id=>RAR[id]===i),h=T.filter(has).length;return `<div><span class="tier t${i}">${t.n}</span><b>${h===T.length?'Completo':pct(P[i])}</b><span>${h} de ${T.length}</span></div>`}).join('')}</div>
  <p class="tag">Las normales son ${TIER.map(t=>t.n.toLowerCase()+' '+t.p+' %').join(', ')}. Cuando completás un grupo, su parte se reparte entre los demás.</p>
  <p class="sect">Cómo se ganan los puntos</p><p class="tag">${PTS} por cada rutina de 3 series o más. Cuenta una por día y hasta ${MAXS} por semana, así también descansás. No vencen y no se compran con plata.</p>
- <div class="mbar pfl"><i style="width:${semPts()/(MAXS*PTS)*100}%"></i></div><p class="tag">Esta semana: ${semPts()} de ${MAXS*PTS} puntos.</p>${adsOn()?`<button class="btn sec" id="pzAd" ${adHoy()?'disabled':''}>${adHoy()?'Ya viste el anuncio de hoy':'Mirá un anuncio y ganá '+ADPTS+' puntos ✦'}</button><p class="tag">Es opcional: uno por día.</p>`:''}
+ <div class="mbar pfl"><i style="width:${semPts()/(MAXS*PTS)*100}%"></i></div><p class="tag">Esta semana: ${semPts()} de ${MAXS*PTS} puntos.</p>${adsHay()?'<p class="tag">Una vez por día, al terminar, podés mirar un anuncio y duplicar los puntos de ese entrenamiento. Es opcional.</p>':''}
  ${[3,2,1,0].map(i=>`<p class="sect"><span class="tier t${i}">${TIER[i].n}</span></p><div class="pzg cat">${ids.filter(id=>RAR[id]===i).map(id=>`<div class="pz ${has(id)?'':'lock'}">${dibujo(id)}<b>${nomDe(id)}</b>${has(id)?'<span class="tag">Lo tenés</span>':''}</div>`).join('')}</div>`).join('')}`;el.scrollTop=sc;
 }
 function bindPrz(){$('#prz').onclick=e=>{const t=e.target,rt=t.closest('[data-rt]'),rp=t.closest('[data-rp]');
- if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.id==='pzAd')return adPuntos();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
+ if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
 function closePrz(){VG=false;$('#prz').classList.remove('open');$('#prz').innerHTML='';if(view==='vHome')renderHome()}
 
 /* ---------- perfil: datos personales, totales y evolución ---------- */
@@ -3332,14 +3333,14 @@ function logRun(s){formRun(s,0,false)}
 function formRun(s,sg,live,ed){
  const b=$('#rplay'),t=today(),d0=ed?ed.date:live?G.day:s&&s.d<t?s.d:t;let feel=ed?ed.feel||0:0;const km0=ed?ed.run.km:s?kmS(s):'';
  b.innerHTML=`<div class="pbody" style="justify-content:flex-start"><h1 style="margin-top:20px">${ed?'Corregir corrida':live?'¡Bien ahí!':'Anotar corrida'}</h1><p class="tag">${s?RN[s.k]+' · '+detS(s):ed?esc(ed.title):'Corrida libre'}</p>
- ${live?ksay('gracias','¡Terminaste, '+compa()+'! Contame cómo te fue.'):''}
+ ${live?ksay('gracias','¡Terminaste, '+compa()+'! Contame cómo te fue.')+'<div id="dob"></div>':''}
  <label class="wl" for="fD">Día</label><input id="fD" class="win" type="date" max="${t}" min="${addD(t,-60)}" value="${d0}">
  <label class="wl" for="fK">Kilómetros</label><input id="fK" class="win" type="number" inputmode="decimal" step="0.1" min="0" value="${km0}" placeholder="Ej.: 5,2">${live?'<p class="tag" style="margin-top:4px">Puse los del plan. Si los mediste con un reloj o conocés el recorrido, corregilos.</p>':''}
  <label class="wl">Tiempo</label>${hmsI('ft',sg||(ed?ed.dur:0))}
  <p class="sect">¿Cómo te sentiste?</p><div class="feel" id="feel">${['Muy fácil','Bien','Duro','Al límite'].map((x,i)=>`<button data-f="${i+1}" class="${feel===i+1?'on':''}">${x}</button>`).join('')}</div>
  <p class="sect">Nota (opcional)</p><textarea id="fN" class="win" maxlength="300">${ed?esc(ed.note||''):''}</textarea><p class="werr" id="fE" role="alert"></p>
  <button class="btn" id="fG">Guardar</button><div class="pbtns" style="margin-top:8px"><button class="btn sec" id="fX">${live?'Descartar':'Cancelar'}</button>${ed?'<button class="btn sec" id="fDel">Borrar</button>':''}</div></div>`;
- b.classList.add('open');b.scrollTop=0;if(live)setTimeout(()=>ksayV('fin1'),300);
+ b.classList.add('open');b.scrollTop=0;if(live)dobPone(G,{id:'_',date:d0,ts:Date.now(),dur:sg,sets:{},run:{km:1}},saveG);if(live)setTimeout(()=>ksayV('fin1'),300);
  const cerrar=()=>{if(live)return closeG();b.classList.remove('open');b.innerHTML='';if(!$('#rov').classList.contains('open'))show(view);else openPlan()};
  $('#feel').onclick=e=>{const x=e.target.closest('button');if(!x)return;feel=+x.dataset.f;document.querySelectorAll('#feel button').forEach(y=>y.classList.toggle('on',y===x))};
  $('#fX').onclick=()=>{if(live)return quitG();cerrar()};
@@ -3351,9 +3352,9 @@ function formRun(s,sg,live,ed){
   const e0=earned(),o={id:Date.now().toString(36)+(log.some(l=>l.id===Date.now().toString(36))?'r':''),date:d,ts:d===t?Date.now():new Date(d+'T12:00').getTime(),src:'r',si:null,title:ed?ed.title:s?RN[s.k].replace(/[¡!]/g,''):'Corrida libre',dur,sets:{},feel,note:$('#fN').value.trim(),run:{km:Math.round(k*100)/100}};
   const rk=ed?ed.rk:s&&s.id;if(rk)o.rk=rk;const old=log;log=log.filter(l=>!ed||l.id!==ed.id).concat(o).sort((a,z)=>a.ts-z.ts);
   if(!LS.set('log',log)){log=old;return er('No se pudo guardar: liberá espacio en el teléfono.')}
-  const ca=s&&s.k==='carrera';if(ca)S.run.fin=d;saveSet();cerrar();const ep=earned()-e0;
+  const ca=s&&s.k==='carrera';if(ca)S.run.fin=d;saveSet();const ep=earned()-e0,ex=live?dobCobra(G,ep):0;cerrar();
   if(ca){ksayV('record');modal(`${kiraOn()?`<div class="kmod">${kiraSvg('cheer')}</div>`:''}<h2>¡Lo lograste!</h2><p style="margin-top:8px">${RDI[RC().d].n} en <b>${hms(dur)}</b> (${ppk(dur/k)}).${RC().t?dur<=RC().t?' ¡Cumpliste tu meta!':' Tu meta era '+hms(RC().t)+': ya tenés de dónde partir.':''} Ahora toca descansar.</p><div class="pbtns"><button class="btn" id="mOk">Gracias, Kira</button></div>`);$('#mOk').onclick=closeModal}
-  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+ep+' puntos ✦':''))};
+  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+(ep+ex)+' puntos ✦':''))};
 }
 /* totales para el perfil */
 function runPerf(){
@@ -3364,29 +3365,49 @@ function runPerf(){
  ${best.map(([d,l])=>`<button class="rec rb" data-log="${esc(l.id)}"><span>Mejor ritmo en ${kg(d)} km o más<small>${fmtDate(l.date)}</small></span><b>${ppk(l.dur/l.run.km)}</b></button>`).join('')}`;
 }
 
-/* ---------- anuncios: uno al terminar (antes del resumen) y otro opcional que da puntos ---------- */
-/* cuando exista el pago del Plus, esta es la única línea que apaga todos los anuncios */
+/* ---------- anuncios: uno al terminar (antes del resumen), uno opcional que duplica los puntos y una franja en Ejercicios y Progreso ---------- */
+/* cuando exista el pago del Plus, esta es la única línea que apaga los anuncios (el opcional queda, porque lo elige la persona) */
 let PLUSP=false;
-const plusPago=()=>PLUSP,adsOn=()=>!!(N&&N.adShow)&&!plusPago();
-const ADPTS=5;let AD=null;
-function adPre(){if(adsOn())try{N.adPre(!!S.bd&&ageOf(S.bd)<18)}catch(e){}}
+const plusPago=()=>PLUSP,adsHay=()=>!!(N&&N.adShow),adsOn=()=>adsHay()&&!plusPago();
+const adMenor=()=>!!S.bd&&ageOf(S.bd)<18;let AD=null;
+/* los primeros 3 días no hay anuncios que aparezcan solos */
+function adNuevo(){let d=LS.get('adini','');if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today()){d=today();LS.set('adini',d)}if(log[0]&&log[0].date<d)d=log[0].date;return difD(d,today())<3}
+function adPre(){if(adsHay())try{N.adPre(adMenor())}catch(e){}}
 /* cb(visto, ganado). Sin anuncio cargado o sin internet sigue de largo */
 function adVer(k,cb){let y=false;if(!AD)try{y=!!N.adShow(k)}catch(e){}if(!y)return cb(false,false);AD={k,cb}}
 function adDone(k,ok,won){const a=AD;if(!a||a.k!==k)return;AD=null;a.cb(!!ok,!!won);adPre()}
 /* como mucho uno por día, y solo si se entrenó de verdad */
-function adFin(vale,sigue){if(!vale||!adsOn()||LS.get('adfin','')===today())return sigue();LS.set('adfin',today());adVer('fin',ok=>{if(!ok)LS.del('adfin');sigue()})}
-const adHoy=()=>gl().ad===today();
-/* si todavía está cargando, lo espera unos segundos; si se cierra la pantalla, no lo muestra */
-let adT=0;
-function adPuntos(){
- if(!adsOn()||adHoy()||adT)return;let n=0;const b=$('#pzAd');if(b){b.disabled=true;b.textContent='Buscando un anuncio…'}
- const fin=t=>{adT=0;toast(t);adPre();renderPrz()};
- const va=()=>{adT=0;if(!VG||!$('#prz').classList.contains('open')||document.hidden)return renderPrz();
-  adVer('premio',(ok,won)=>{if(won){const g=gm();g.a=(g.a||0)+ADPTS;g.ad=today();saveSet();fin('+'+ADPTS+' puntos ✦')}
-   else if(ok)fin('Hay que verlo completo para ganar los puntos.');
-   else if(++n<20){if(n===1)adPre();adT=setTimeout(va,500)}else fin('No hay anuncios en este momento. Probá en un rato.')})};
- va()}
+function adFin(vale,sigue){if(!vale||!adsOn()||adNuevo()||LS.get('adfin','')===today())return sigue();LS.set('adfin',today());adVer('fin',ok=>{if(!ok)LS.del('adfin');sigue()})}
 document.addEventListener('visibilitychange',()=>{const a=AD;if(a&&!document.hidden)setTimeout(()=>{if(AD===a&&!document.hidden)adDone(a.k,false,false)},3000)});
+
+/* duplicar los puntos del día: o es el entrenamiento o la corrida en curso, guarda ahí que ya se vio el anuncio */
+let DB=null;
+const dobHoy=()=>gl().ad===today();
+function dobPone(o,l,guarda){
+ DB=null;const h=$('#dob');if(!h||!adsHay()||!gachaOn()||dobHoy())return;
+ const e0=earned();log.push(l);const ep=earned()-e0;log.pop();if(ep<=0)return;DB={o,ep,guarda,t:0};dobDraw()}
+function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="box key"><b>¡Puntos duplicados!</b>Al guardar sumás ${DB.ep*2} puntos ✦</div>`:`<button class="btn sec" id="dobB" ${x?'disabled':''}>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} puntos ✦`}</button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
+/* si todavía está cargando, lo espera unos segundos; si se cierra la pantalla, no lo muestra */
+function dobVer(){
+ const d=DB;if(!d||d.o.dob||d.t)return;let n=0;dobDraw('Buscando un anuncio…');
+ const fin=t=>{d.t=0;if(DB===d)dobDraw();toast(t);adPre()};
+ const va=()=>{d.t=0;if(DB!==d||(d.o!==W&&d.o!==G))return;if(document.hidden)return dobDraw();
+  adVer('premio',(ok,won)=>{if(won){d.o.dob=1;d.guarda();fin('¡Puntos duplicados!')}
+   else if(ok)fin('Hay que verlo completo para duplicar los puntos.');
+   else if(++n<20){if(n===1)adPre();d.t=setTimeout(va,500)}else fin('No hay anuncios en este momento. Probá en un rato.')})};
+ va()}
+/* al guardar: devuelve los puntos extra */
+function dobCobra(o,ep){DB=null;if(!o||!o.dob||ep<=0||dobHoy())return 0;const g=gm();g.a=(g.a||0)+ep;g.ad=today();saveSet();return ep}
+
+/* franja: solo en pantallas de mirar, nunca con algo abierto encima ni con el teclado */
+const ADV=['vLib','vProg'],ADO=['onb','welc','ed','pick','hedit','prz','rov','player','rplay'];let adB=false;
+function adBar(){
+ const on=adsHay()&&!!N.adBar&&adsOn()&&ADV.includes(view)&&!ADO.some(i=>document.getElementById(i).classList.contains('open'))&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&!!S.ok&&!adNuevo();
+ document.querySelectorAll('.adoff').forEach(e=>e.hidden=!(adsOn()&&!!N.adBar&&!adNuevo()));
+ if(on!==adB){adB=on;try{N.adBar(on,adMenor())}catch(e){}}}
+{const ob=new MutationObserver(()=>adBar());ADO.forEach(i=>ob.observe(document.getElementById(i),{attributes:true,attributeFilter:['class']}));['focusin','focusout'].forEach(t=>document.addEventListener(t,()=>setTimeout(adBar,60)))}
+function adPlus(){modal(`<h2>La Forja de Kira Plus</h2><ul class="rul" style="margin-top:8px"><li>Sin anuncios que aparezcan solos.</li><li>Plan para preparar una carrera.</li><li>Contador de calorías con fotos.</li></ul><p class="tag" style="margin-top:10px">Todavía no está a la venta. El plan para corredores ya lo podés usar gratis mientras lo probamos.</p><div class="pbtns"><button class="btn" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
+document.querySelectorAll('.adoff button').forEach(b=>b.onclick=adPlus);
 
 /* ---------- implementos y aparatos ---------- */
 function ims(e){return !e?[]:e.im||(e.db?[{t:'db'}]:[])}
@@ -4157,20 +4178,21 @@ function finish(){
  $('#player').innerHTML=`<div class="pbody" style="justify-content:flex-start">
  <h1 style="margin-top:20px">¡Listo!</h1><p class="tag">${esc(W.sess.n)}</p>
  ${(()=>{const fi=Math.floor(Math.random()*3);setTimeout(()=>ksayV(prs.length?'record':'fin'+fi),300);return ksay(prs.length?'cheer':'gracias',prs.length?'¡Récord en '+prs[0]+'! Sabía que podías.':['¡Bien ahí! Un día más en la forja.','¡Terminaste! Estoy orgullosa.','Eso es constancia. ¡Nos vemos la próxima!'][fi])})()}
- <div class="stats" style="margin-top:12px"><div class="stat"><b>${Math.round(dur/60)}</b><span>minutos</span></div><div class="stat"><b>${nS}</b><span>series</span></div><div class="stat"><b>${vol?Math.round(vol).toLocaleString('es-AR'):all.reduce((a,s)=>a+s.r,0)}</b><span>${vol?'kg movidos':'repeticiones'}</span></div></div>
+ <div class="stats" style="margin-top:12px"><div class="stat"><b>${Math.round(dur/60)}</b><span>minutos</span></div><div class="stat"><b>${nS}</b><span>series</span></div><div class="stat"><b>${vol?Math.round(vol).toLocaleString('es-AR'):all.reduce((a,s)=>a+s.r,0)}</b><span>${vol?'kg movidos':'repeticiones'}</span></div></div><div id="dob"></div>
  ${prs.length?`<div class="box key"><b>Nuevos récords</b>${prs.map(n=>'🏆 '+esc(n)).join('<br>')}</div>`:''}
  <p class="sect">¿Cómo te sentiste?</p>
  <div class="feel" id="feel">${['Muy fácil','Bien','Duro','Al límite'].map((t,i)=>`<button data-f="${i+1}">${t}</button>`).join('')}</div>
  <p class="sect">Nota (opcional)</p><textarea id="note" placeholder="Ej.: en sentadilla me costó la última serie"></textarea>
  <button class="btn" id="fSave" style="margin-top:10px">Guardar</button></div>`;
  $('#feel').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;feel=+b.dataset.f;document.querySelectorAll('#feel button').forEach(x=>x.classList.toggle('on',x===b));const kr=document.querySelector('#player .krow');if(kr){const m=feel>=3?'uf':'gracias';kr.querySelector('.kanim').outerHTML=kiraSvg(m);ksayV(feel===4?gv('uf'):feel===3?'intenso':feel===1?(canUp?'facil':gv('gracias')):gv('gracias'));kr.querySelector('.ksay').textContent=feel===4?'Uf... ¡pero lo diste todo, '+compa()+'!':feel===3?'Uf, ¡qué intenso! Descansá bien.':feel===1?(canUp?'¿Muy fácil? ¡La próxima subimos el peso!':'¿Muy fácil? ¡La próxima te la hago más difícil!'):'¡Gracias por entrenar conmigo, '+compa()+'!'}};
+ dobPone(W,{id:'_',date:W.day||today(),ts:Date.now(),dur,sets:W.sets},saveW);
  $('#fSave').onclick=()=>{
-  const e0=earned(),s={id:Date.now().toString(36),date:W.day||today(),ts:W.last||Date.now(),src:W.src,si:W.si,title:W.sess.n,week:W.week,lv:level(),dur,sets:W.sets,feel,note:$('#note').value.trim()};if(W.sess.rk)s.rk=W.sess.rk;
+  const w=W,e0=earned(),s={id:Date.now().toString(36),date:W.day||today(),ts:W.last||Date.now(),src:W.src,si:W.si,title:W.sess.n,week:W.week,lv:level(),dur,sets:W.sets,feel,note:$('#note').value.trim()};if(W.sess.rk)s.rk=W.sess.rk;
   log.push(s);log.sort((a,b)=>a.ts-b.ts);if(!LS.set('log',log)){log=log.filter(x=>x!==s);return toast('No se pudo guardar: liberá espacio en el teléfono y tocá Guardar de nuevo')}syncNative();
   if(W.si!=null)selS=nextIdx();
-  closePlayer();
-  const tip=feel===1?(canUp?'Anotado: la próxima te subo el peso.':'Anotado: la próxima te pido más repeticiones.'):feel===4?'Anotado: la próxima no te subo la exigencia.':'Guardado. ¡Buen trabajo!',ep=earned()-e0;
-  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+ep+' puntos ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de puntos de esta semana.':' Los puntos de este día ya los tenías.'):''));
+  const ep=earned()-e0,ex=dobCobra(w,ep);closePlayer();
+  const tip=feel===1?(canUp?'Anotado: la próxima te subo el peso.':'Anotado: la próxima te pido más repeticiones.'):feel===4?'Anotado: la próxima no te subo la exigencia.':'Guardado. ¡Buen trabajo!';
+  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+(ep+ex)+' puntos ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de puntos de esta semana.':' Los puntos de este día ya los tenías.'):''));
  };
  });
 }
@@ -4232,7 +4254,7 @@ const SPG={
   +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.2</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.3</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
@@ -4285,7 +4307,7 @@ let mLock=false;
 function modal(h,lock){mLock=!!lock;$('#modalIn').innerHTML=h;$('#modalIn').onclick=null;$('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').onclick=e=>{if(e.target.id==='modal'&&!mLock)closeModal()};
-function show(v){view=v;['vHome','vLib','vProg','vPerf','vSet'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='vHome')renderHome();if(v==='vLib')renderLib();if(v==='vProg')renderProg();if(v==='vPerf')renderPerf();if(v==='vSet'){SP='';renderSet()}fitNav();scrollTo(0,0)}
+function show(v){view=v;['vHome','vLib','vProg','vPerf','vSet'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='vHome')renderHome();if(v==='vLib')renderLib();if(v==='vProg')renderProg();if(v==='vPerf')renderPerf();if(v==='vSet'){SP='';renderSet()}fitNav();scrollTo(0,0);adBar()}
 /* los nombres del menú entran siempre, aunque el teléfono use letra grande */
 function fitNav(){const n=$('#nav');n.style.removeProperty('--nf');const m=Math.min(1,...[...n.children].map(b=>{const g=document.createRange();g.selectNodeContents(b.lastChild);const w=g.getBoundingClientRect().width;return w?(b.clientWidth-4)/w:1}));if(m<1)n.style.setProperty('--nf',(12*m).toFixed(2)+'px')}
 addEventListener('resize',fitNav);fitNav();
