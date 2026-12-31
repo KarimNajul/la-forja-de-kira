@@ -2908,7 +2908,7 @@ function renderPrz(){
  ${[3,2,1,0].map(i=>`<p class="sect"><span class="tier t${i}">${TIER[i].n}</span></p><div class="pzg cat">${ids.filter(id=>RAR[id]===i).map(id=>`<div class="pz ${has(id)?'':'lock'}">${dibujo(id)}<b>${nomDe(id)}</b>${has(id)?'<span class="tag">Lo tenés</span>':''}</div>`).join('')}</div>`).join('')}`;el.scrollTop=sc;
 }
 function bindPrz(){$('#prz').onclick=e=>{const t=e.target,rt=t.closest('[data-rt]'),rp=t.closest('[data-rp]');
- if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.dataset.de)return t.dataset.de==='puntos'?desaPuntos():desaElegir();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
+ if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.dataset.de==='plus')return adPlus();if(t.dataset.de)return t.dataset.de==='puntos'?desaPuntos():desaElegir();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
 function closePrz(){VG=false;$('#prz').classList.remove('open');$('#prz').innerHTML='';if(view==='vHome')renderHome()}
 
 /* ---------- perfil: datos personales, totales y evolución ---------- */
@@ -2991,7 +2991,7 @@ function bindPerf(){$('#vPerf').onclick=e=>{
 
 /* ---------- plan para corredores: calendario hasta la carrera, corrida guiada y registro ---------- */
 /* Plus: por ahora abierto a todos mientras se prueba */
-const plusOk=()=>true;
+const plusOk=()=>plusPago();
 const RDI={5:{n:'5 km',k:5},10:{n:'10 km',k:10},21:{n:'Media maratón',k:21.1},42:{n:'Maratón',k:42.2}};
 /* para quien arranca de cero: minutos de trote, minutos de caminata, repeticiones (una etapa por semana) */
 const RST=[[1,2,8],[1.5,2,7],[2,2,6],[3,2,5],[5,2,4],[8,2,3],[12,1.5,2],[20,0,1],[25,0,1],[30,0,1]];
@@ -3167,9 +3167,9 @@ function renderRun(){
   const R=runsL(),fin=S.run&&S.run.fin,lf=fin&&log.find(l=>l.rk===(S.run.P.find(s=>s.k==='carrera')||{}).id);
   $('#hLv').textContent='Plan para corredores';
   v.innerHTML=`${fin?`<div class="box key" style="margin-top:14px"><b>${lf?'¡Terminaste la carrera! 🏁':'Plan terminado'}</b>${RDI[RC().d].n}${lf&&lf.dur?' en '+hms(lf.dur)+' · '+ppk(lf.dur/lf.run.km):''}. Esta semana solo trote suave o descanso: recuperarte también es entrenar.</div>`:''}
-  <div class="hero rh"><div><span class="tag">Plus · gratis mientras lo probamos</span><h2>Prepará tu carrera</h2><span class="tag">5, 10, 21 o 42 km</span></div>${fig('run')}</div>
+  <div class="hero rh"><div><span class="tag">Plus</span><h2>Prepará tu carrera</h2><span class="tag">5, 10, 21 o 42 km</span></div>${fig('run')}</div>
   <p class="tag rx">Decime cuándo es tu carrera y cuánto corrés hoy. Te armo el calendario día por día hasta la largada, con corridas, descansos y fuerza para corredores.</p>
-  <button class="btn" id="rNew">${fin?'Preparar otra carrera':'Armar mi plan'}</button><div class="hoy"><button class="pill" id="rFree">Anotar una corrida</button></div>
+  ${!plusOk()&&S.run&&!fin?'<div class="box" style="margin-bottom:12px"><b>Tu plan está guardado</b>Vuelve tal como lo dejaste cuando actives el Plus.</div>':''}<button class="btn" id="rNew">${!plusOk()?'Ver el Plus':fin?'Preparar otra carrera':'Armar mi plan'}</button><div class="hoy"><button class="pill" id="rFree">Anotar una corrida</button></div>
   ${R.length?`<p class="sect">Tus últimas corridas</p>${[...R].reverse().slice(0,5).map(histHtml).join('')}`:''}`;return}
  const c=RC(),t=today(),D=doneM(),X=runSes(t),fal=difD(t,c.f),ws=lunOf(t),K=kmSem(ws,D),nx=S.run.P.find(s=>s.d>t),si=cl(semI(t),1,semN()),un=X.filter(s=>!D[s.id]);
  $('#hLv').textContent=(c.nom||RDI[c.d].n)+(fal>1?' · faltan '+fal+' días':fal===1?' · ¡es mañana!':fal===0?' · ¡es hoy!':'');
@@ -3233,7 +3233,7 @@ let RZ=null;
 const ZST=['salud','dist','fecha','nivel','dias','meta','sum'],KMS=[[0,'Nada o casi nada'],[8,'Hasta 10 km'],[15,'10 a 20 km'],[25,'20 a 30 km'],[38,'30 a 45 km'],[52,'Más de 45 km']],LRS=[[0,'No corro'],[2,'2 km'],[4,'3 a 5 km'],[7,'6 a 9 km'],[11,'10 a 13 km'],[16,'14 a 18 km'],[21,'Más de 18 km']];
 const hmsI=(p,s)=>`<div class="hmsi">${[['h','h',s?Math.floor(s/3600):''],['m','min',s?Math.floor(s%3600/60):''],['s','seg',s?s%60:'']].map(([k,t,v])=>`<label><input type="number" inputmode="numeric" min="0" max="${k==='h'?12:59}" id="${p}${k}" class="win" value="${v}" placeholder="0">${t}</label>`).join('')}</div>`;
 const hmsV=p=>['h','m','s'].reduce((a,k)=>a*60+Math.max(0,parseInt($('#'+p+k).value,10)||0),0);
-function openWiz(){const c=runOn()?RC():null;RZ={i:0,c:c?Object.assign({},c,{dias:[...c.dias]}):{d:0,f:'',dias:[2,4,0],largo:0,km:-1,lr:-1,t:0,ref:null,str:true,nom:''},ed:!!c,ob:c&&c.t?1:0};if(c){const f=runFit();RZ.c.km=KMS.reduce((a,x)=>Math.abs(x[0]-f.km)<Math.abs(a-f.km)?x[0]:a,99);RZ.c.lr=LRS.reduce((a,x)=>Math.abs(x[0]-f.lr)<Math.abs(a-f.lr)?x[0]:a,99);RZ.i=1}$('#rov').classList.add('open');drawWiz()}
+function openWiz(){if(!plusOk())return adPlus();const c=runOn()?RC():null;RZ={i:0,c:c?Object.assign({},c,{dias:[...c.dias]}):{d:0,f:'',dias:[2,4,0],largo:0,km:-1,lr:-1,t:0,ref:null,str:true,nom:''},ed:!!c,ob:c&&c.t?1:0};if(c){const f=runFit();RZ.c.km=KMS.reduce((a,x)=>Math.abs(x[0]-f.km)<Math.abs(a-f.km)?x[0]:a,99);RZ.c.lr=LRS.reduce((a,x)=>Math.abs(x[0]-f.lr)<Math.abs(a-f.lr)?x[0]:a,99);RZ.i=1}$('#rov').classList.add('open');drawWiz()}
 const fLar=d=>new Date(d+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
 function wizC(){const c=Object.assign({},RZ.c);c.ini=c.ini0=today();if(c.lr<3||c.km===0){c.st=c.lr>=2?3:0;if(c.lr>=4)c.st=5}else c.st=null;if(c.st!=null)c.km=Math.max(c.km,6);if(!RZ.ob){c.t=0}return c}
 function drawWiz(err){
@@ -3369,9 +3369,14 @@ function runPerf(){
 }
 
 /* ---------- anuncios: uno al terminar (antes del resumen), uno opcional que duplica los puntos y una franja en Ejercicios y Progreso ---------- */
-/* cuando exista el pago del Plus, esta es la única línea que apaga los anuncios (el opcional queda, porque lo elige la persona) */
-let PLUSP=false;
-const plusPago=()=>PLUSP,adsHay=()=>!!(N&&N.adShow),adsOn=()=>adsHay()&&!plusPago();
+/* Plus: por ahora se activa y desactiva desde Ajustes, para probar. Cuando exista el pago, solo cambia de dónde sale PLUSP.
+   Sin Plus: anuncios, y ni plan de corredores ni desafío del mes. El anuncio opcional queda en los dos casos, porque lo elige la persona.
+   Quien ya tenía un plan de corredores en marcha arranca con el Plus activado, para no perderlo de vista. */
+let PLUSP=null;
+const plusPago=()=>{if(PLUSP===null){const g=LS.get('plus',null);PLUSP=typeof g==='boolean'?g:!!(S.run&&!S.run.fin);LS.set('plus',PLUSP)}return PLUSP};
+function plusSet(v){PLUSP=!!v;LS.set('plus',PLUSP);syncNative();adBar();if(!PLUSP)adPre();renderSet();toast(PLUSP?'Plus activado':'Plus desactivado: tus datos quedan guardados')}
+const plusCaja=()=>caja('La Forja de Kira Plus',`<div class="ajf"><span><b>${plusPago()?'Plus activado':'Plus desactivado'}</b><small>${plusPago()?'Sin anuncios, con plan para corredores y desafío del mes':'Con anuncios, sin plan para corredores ni desafío del mes'}. Es para probar: no se paga nada.</small></span></div><button class="ajf" id="plB"><span><b class="ajl">${plusPago()?'Desactivar Plus':'Activar Plus'}</b></span></button>`);
+const adsHay=()=>!!(N&&N.adShow),adsOn=()=>adsHay()&&!plusPago();
 const adMenor=()=>!!S.bd&&ageOf(S.bd)<18;let AD=null;
 /* los primeros 3 días no hay anuncios que aparezcan solos */
 function adNuevo(){let d=LS.get('adini','');if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today()){d=today();LS.set('adini',d)}if(log[0]&&log[0].date<d)d=log[0].date;return difD(d,today())<3}
@@ -3409,7 +3414,7 @@ function adBar(){
  document.querySelectorAll('.adoff').forEach(e=>e.hidden=!(adsOn()&&!!N.adBar&&!adNuevo()));
  if(on!==adB){adB=on;try{N.adBar(on,adMenor())}catch(e){}}}
 {const ob=new MutationObserver(()=>adBar());ADO.forEach(i=>ob.observe(document.getElementById(i),{attributes:true,attributeFilter:['class']}));['focusin','focusout'].forEach(t=>document.addEventListener(t,()=>setTimeout(adBar,60)))}
-function adPlus(){modal(`<h2>La Forja de Kira Plus</h2><ul class="rul" style="margin-top:8px;padding-left:20px"><li>Sin anuncios que aparezcan solos.</li><li>Plan para preparar una carrera.</li><li>Desafío del mes, con premio a elección.</li><li>Contador de calorías con fotos.</li></ul><p class="tag" style="margin-top:10px">Todavía no está a la venta. El plan para corredores y el desafío del mes ya los podés usar gratis mientras los probamos.</p><div class="pbtns"><button class="btn" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
+function adPlus(){modal(`<h2>La Forja de Kira Plus</h2><ul class="rul" style="margin-top:8px;padding-left:20px"><li>Sin anuncios que aparezcan solos.</li><li>Plan para preparar una carrera.</li><li>Desafío del mes, con premio a elección.</li><li>Contador de calorías con fotos.</li></ul><p class="tag" style="margin-top:10px">Todavía no está a la venta. Mientras lo probamos, se activa gratis en Ajustes. El contador de calorías todavía no está hecho.</p><div class="pbtns"><button class="btn" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
 document.querySelectorAll('.adoff button').forEach(b=>b.onclick=adPlus);
 
 /* ---------- desafío del mes (Plus): 12 entrenamientos y elegís entre puntos o un premio que no sea legendario ---------- */
@@ -3423,8 +3428,9 @@ const desaCob=m=>!!(gl().dm||{})[m];
 const desaPend=()=>desaOn()?[mesAnt(),mesHoy()].filter(m=>desaN(m)>=DMETA&&!desaCob(m)):[];
 const desaIds=()=>Object.keys(RAR).filter(id=>RAR[id]<3&&!has(id)).sort((a,b)=>RAR[b]-RAR[a]);
 function desaCard(){
+ if(gachaOn()&&!plusOk())return `<div class="box desa"><div class="dtop"><b>Desafío del mes</b><span class="tag">Plus</span></div><p>Entrená ${DMETA} días en el mes y elegí entre ${DPTS} puntos o un premio común, raro o épico.</p><div class="pbtns"><button class="btn sec" data-de="plus">Ver el Plus</button></div></div>`;
  if(!desaOn())return '';const P=desaPend(),m=P[0]||mesHoy(),n=desaN(m),f=DMETA-n,h=new Date(),q=new Date(h.getFullYear(),h.getMonth()+1,0).getDate()-h.getDate()+1-(diasSer()[today()]>=3?1:0);
- return `<div class="box desa${P.length?' key':''}"><div class="dtop"><b>Desafío de ${mesNom(m)}</b><span class="tag">Plus · gratis mientras lo probamos</span></div>
+ return `<div class="box desa${P.length?' key':''}"><div class="dtop"><b>Desafío de ${mesNom(m)}</b><span class="tag">Plus</span></div>
  ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} puntos ✦</button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
  :desaCob(m)?`<p>Ya retiraste el premio de este mes. El próximo desafío empieza el 1.</p>`
  :`<div class="mbar pfl"><i style="width:${Math.min(100,n/DMETA*100)}%"></i></div><p>${n} de ${DMETA} días entrenados.${f<=q?'':' Este mes ya no alcanzan los días: el 1 empieza otro.'}</p><p class="tag">Si llegás, elegís entre ${DPTS} puntos o un premio común, raro o épico. Los legendarios solo salen en las tiradas.</p>`}</div>`}
@@ -4288,9 +4294,10 @@ const SPG={
  '':()=>{const hh=String(S.hh).padStart(2,'0')+':'+String(S.mm).padStart(2,'0'),nv=LEVELS[level()-1].n.split(' · ');
   return caja('',accOn()?fila('cuenta',esc(S.name||'Mi cuenta'),esc(ACC.email||'')):`<div class="ajf">${icoS('cuenta')}<span><b>${esc(S.name||'Mi cuenta')}</b><small>${ACC?'Se cerró tu sesión. Entrá para seguir guardando.':'Tus datos están solo en este teléfono'}</small></span><button class="btn sm" id="accIn">Entrar</button></div>`)
   +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
+  +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.4</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.5</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
@@ -4318,7 +4325,7 @@ function renderSet(){
  ch('#rOn',e=>{S.rnot=e.target.checked;saveSet();if(S.rnot&&N.askPermission)N.askPermission()});
  ch('#bOn',e=>{S.beep=e.target.checked;saveSet()});ch('#kOn',e=>{S.kira=e.target.checked;saveSet()});ch('#kVoz',e=>{S.kvoz=e.target.checked;saveSet();if(S.kvoz)kiraVoice('train',0)});
  on('#lvSel',e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.lv=+b.dataset.lv;saveSet();renderSet();toast(S.lv?'Nivel '+S.lv+' fijado':'Dificultad automática')});
- on('#redo2',openOnb);on('#nTest',()=>{try{N.askPermission();N.test()}catch(e){}});
+ on('#plB',()=>plusSet(!plusPago()));on('#redo2',openOnb);on('#nTest',()=>{try{N.askPermission();N.test()}catch(e){}});
  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.th=b.dataset.th;saveSet();applyTheme();renderSet()});
  document.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>{S.bgm=b.dataset.bgm;saveSet();applyTheme();renderSet()});
  if($('#reset'))$('#reset').onclick=()=>{modal(`<h3>¿Borrar tu plan?</h3><p class="tag">Se borran tus respuestas y la rutina ${S.mode==='custom'?'personalizada':'automática'}, y volvés a elegir desde el principio. Tu historial de entrenamientos y tus récords se mantienen.</p>${CR.length?`<label class="chk"><input type="checkbox" id="rstCR">Borrar también mis rutinas personalizadas (${CR.length})</label>`:''}<div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Borrar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#rstCR')&&$('#rstCR').checked){CR=[];saveCR()}Object.assign(S,{ok:false,mode:'auto',plan:null,src:'gen',place:'home',eq:['db1'],adj:true,wd:[1,2,3,4,5],len:'normal',goal:'musculo',exp:'beg',split:'auto',lv:0,wk:0,cday:{}});saveSet();closeModal();selS=0;show('vHome');openOnb();toast('Plan borrado')}};
