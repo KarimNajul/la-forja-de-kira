@@ -515,6 +515,7 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
 #modalIn .pbtns #vMv{flex-basis:7.5em}
 #rov .on,#onb .opt.on{background-color:#16264d}
 header:has(>.adoff:not([hidden])){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}header:has(>.adoff:not([hidden]))>small{flex:1 0 100%;line-height:1.4}header>.adoff{margin-left:auto}header>.adoff .pill{background:rgba(0,0,0,.28);color:#fff;font-size:13px;white-space:nowrap}.adoff[hidden]{display:none}#dob{margin-top:12px}#dob:empty{display:none}
+.desa{margin-top:14px}.desa .dtop{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline}.desa p{margin-top:8px}.desa .mbar{margin-top:10px}.eleg .pz{font:inherit;color:inherit;width:100%;cursor:pointer!important;background:rgba(128,128,128,.16)}
 </style>
 </head>
 <body>
@@ -2161,7 +2162,7 @@ function renderRop(){const el=$('#prz'),va=el.querySelector('.kview canvas'),sc=
  const de=k=>Object.entries(PRZ).filter(([,p])=>p.k===k).map(([id,p])=>[id,p.n]);
  const L=RTB==='ropa'?[['','Original'],...Object.entries(CJ)]:RTB==='pelo'?[['','Azul noche'],...Object.entries(PEL)]:RTB==='gorro'?[['','Sin nada'],...Object.entries(GOR)]:RTB==='lentes'?[['','Sin nada'],...Object.entries(LEN)]:RTB==='aura'?[['','Sin efecto'],...de('aura')]:[['','Original'],...de('fondo')];
  const ic=id=>RTB==='ropa'||RCAB()?mini(id):RTB==='aura'?`<i class="pzi aura${id?' au au-'+id:''}"></i>`:`<i class="pzi fondo" style="background:radial-gradient(circle,${id?PRZ[id].bg:'#7d879b 0%,#535b6b 55%,#343842 100%'})"></i>`;
- el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Ir a las tiradas, tenés ${pts(chis())}">✦ ${mil(chis())} · Tiradas</button></div>
+ el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Ir a las tiradas, tenés ${pts(chis())}">✦ ${desaPend().length?'¡Premio!':mil(chis())+' · Tiradas'}</button></div>
  <div class="rvis">${rdVista()}</div>
  <div class="rtabs" role="tablist">${Object.entries(RTABS).map(([k,t])=>`<button class="pill ${RTB===k?'on':''}" role="tab" aria-selected="${RTB===k}" data-rt="${k}">${t}</button>`).join('')}</div>
  <p class="tag">${RTB==='aura'?'Se ve alrededor de Kira en el inicio.':RTB==='fondo'?'Se ve detrás de Kira en los ejercicios.':'Tocá para probárselo. Cuando guardes, lo vas a ver en el inicio y en todos los ejercicios.'}${L.some(([id])=>!has(id))?' Lo que tiene candado lo ganás en las tiradas.':''}</p>
@@ -2854,7 +2855,8 @@ const gl=()=>S.gm&&Array.isArray(S.gm.own)?S.gm:{sp:0,own:[],pit:0,t:0};
 const has=id=>!id||gl().own.includes(id);
 /* 10 puntos por rutina (3 series o más): cuenta una por día y hasta 5 por semana */
 const PTS=10,MAXS=5;
-function diasPts(){const D={},K={};log.forEach(l=>{D[l.date]=(D[l.date]||0)+Object.values(l.sets||{}).reduce((a,x)=>a+x.length,0)+(l.run&&l.dur>=600?3:0)});
+const diasSer=()=>{const D={};log.forEach(l=>{D[l.date]=(D[l.date]||0)+Object.values(l.sets||{}).reduce((a,x)=>a+x.length,0)+(l.run&&l.dur>=600?3:0)});return D};
+function diasPts(){const D=diasSer(),K={};
  for(const d in D)if(D[d]>=3){const w=ymd(weekStart(new Date(d+'T12:00')));K[w]=(K[w]||0)+1}return K}
 const earned=()=>Object.values(diasPts()).reduce((a,n)=>a+Math.min(MAXS,n)*PTS,0),semPts=()=>Math.min(MAXS,diasPts()[ymd(weekStart(new Date()))]||0)*PTS;
 const ptsTot=()=>earned()+(gl().t||0)+(gl().a||0),chis=()=>Math.max(0,ptsTot()-gl().sp),pts=n=>mil(n)+(n===1?' punto':' puntos');
@@ -2897,6 +2899,7 @@ function renderPrz(){
  ${kView(kPuesto(),S.ka,S.kf)}
  ${q?`<div class="pbtns gbt"><button class="btn" id="pzC" ${c<TIRADA?'disabled':''}>1 tirada<small>✦ ${TIRADA}</small></button>${n5>1?`<button class="btn" id="pz5" ${c<n5*TIRADA?'disabled':''}>${n5} tiradas<small>✦ ${n5*TIRADA}</small></button>`:''}</div>
  <p class="tag">${c<TIRADA?'Te faltan '+pts(TIRADA-c)+' para una tirada. ':''}Siempre sale algo que no tenés.${alto?fs<=1?' La próxima es épica o legendaria, seguro.':' En '+fs+' tiradas como mucho te toca algo épico o legendario.':''}</p>`:'<p class="tag"><b>¡Tenés todo el ropero de Kira!</b></p>'}
+ ${desaCard()}
  <p class="sect">Probabilidad de la próxima tirada</p>
  <div class="gpr">${TIER.map((t,i)=>{const T=ids.filter(id=>RAR[id]===i),h=T.filter(has).length;return `<div><span class="tier t${i}">${t.n}</span><b>${h===T.length?'Completo':pct(P[i])}</b><span>${h} de ${T.length}</span></div>`}).join('')}</div>
  <p class="tag">Las normales son ${TIER.map(t=>t.n.toLowerCase()+' '+t.p+' %').join(', ')}. Cuando completás un grupo, su parte se reparte entre los demás.</p>
@@ -2905,7 +2908,7 @@ function renderPrz(){
  ${[3,2,1,0].map(i=>`<p class="sect"><span class="tier t${i}">${TIER[i].n}</span></p><div class="pzg cat">${ids.filter(id=>RAR[id]===i).map(id=>`<div class="pz ${has(id)?'':'lock'}">${dibujo(id)}<b>${nomDe(id)}</b>${has(id)?'<span class="tag">Lo tenés</span>':''}</div>`).join('')}</div>`).join('')}`;el.scrollTop=sc;
 }
 function bindPrz(){$('#prz').onclick=e=>{const t=e.target,rt=t.closest('[data-rt]'),rp=t.closest('[data-rp]');
- if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
+ if(t.id==='pzX')return salirPrz();if(t.id==='rpOk')return rdGuardar();if(t.id==='rpNo')return rdCancelar();if(t.closest('#rpG'))return openPrz();if(t.dataset.de)return t.dataset.de==='puntos'?desaPuntos():desaElegir();if(t.closest('#pzC'))return tirar(1);if(t.closest('#pz5'))return tirar(5);if(rt){RTB=rt.dataset.rt;return renderRop()}if(rp)return ponerse(rp.dataset.rp)}}
 function closePrz(){VG=false;$('#prz').classList.remove('open');$('#prz').innerHTML='';if(view==='vHome')renderHome()}
 
 /* ---------- perfil: datos personales, totales y evolución ---------- */
@@ -3349,12 +3352,12 @@ function formRun(s,sg,live,ed){
   const k=numIn($('#fK').value),dur=hmsV('ft'),d=$('#fD').value,er=x=>{$('#fE').textContent=x;$('#fE').scrollIntoView({block:'center'})};
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>t)return er('Revisá el día.');if(!(k>=.1&&k<=120))return er('Anotá cuántos kilómetros hiciste.');if(!dur)return er('Anotá cuánto tardaste.');
   if(dur/k<140||dur/k>1800)return er('Revisá los datos: da un ritmo de '+ppk(dur/k)+'.');
-  const e0=earned(),o={id:Date.now().toString(36)+(log.some(l=>l.id===Date.now().toString(36))?'r':''),date:d,ts:d===t?Date.now():new Date(d+'T12:00').getTime(),src:'r',si:null,title:ed?ed.title:s?RN[s.k].replace(/[¡!]/g,''):'Corrida libre',dur,sets:{},feel,note:$('#fN').value.trim(),run:{km:Math.round(k*100)/100}};
+  const dz=desaAntes(),e0=earned(),o={id:Date.now().toString(36)+(log.some(l=>l.id===Date.now().toString(36))?'r':''),date:d,ts:d===t?Date.now():new Date(d+'T12:00').getTime(),src:'r',si:null,title:ed?ed.title:s?RN[s.k].replace(/[¡!]/g,''):'Corrida libre',dur,sets:{},feel,note:$('#fN').value.trim(),run:{km:Math.round(k*100)/100}};
   const rk=ed?ed.rk:s&&s.id;if(rk)o.rk=rk;const old=log;log=log.filter(l=>!ed||l.id!==ed.id).concat(o).sort((a,z)=>a.ts-z.ts);
   if(!LS.set('log',log)){log=old;return er('No se pudo guardar: liberá espacio en el teléfono.')}
   const ca=s&&s.k==='carrera';if(ca)S.run.fin=d;saveSet();const ep=earned()-e0,ex=live?dobCobra(G,ep):0;cerrar();
   if(ca){ksayV('record');modal(`${kiraOn()?`<div class="kmod">${kiraSvg('cheer')}</div>`:''}<h2>¡Lo lograste!</h2><p style="margin-top:8px">${RDI[RC().d].n} en <b>${hms(dur)}</b> (${ppk(dur/k)}).${RC().t?dur<=RC().t?' ¡Cumpliste tu meta!':' Tu meta era '+hms(RC().t)+': ya tenés de dónde partir.':''} Ahora toca descansar.</p><div class="pbtns"><button class="btn" id="mOk">Gracias, Kira</button></div>`);$('#mOk').onclick=closeModal}
-  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+(ep+ex)+' puntos ✦':''))};
+  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+(ep+ex)+' puntos ✦':'')+desaMsg(dz))};
 }
 /* totales para el perfil */
 function runPerf(){
@@ -3406,8 +3409,41 @@ function adBar(){
  document.querySelectorAll('.adoff').forEach(e=>e.hidden=!(adsOn()&&!!N.adBar&&!adNuevo()));
  if(on!==adB){adB=on;try{N.adBar(on,adMenor())}catch(e){}}}
 {const ob=new MutationObserver(()=>adBar());ADO.forEach(i=>ob.observe(document.getElementById(i),{attributes:true,attributeFilter:['class']}));['focusin','focusout'].forEach(t=>document.addEventListener(t,()=>setTimeout(adBar,60)))}
-function adPlus(){modal(`<h2>La Forja de Kira Plus</h2><ul class="rul" style="margin-top:8px"><li>Sin anuncios que aparezcan solos.</li><li>Plan para preparar una carrera.</li><li>Contador de calorías con fotos.</li></ul><p class="tag" style="margin-top:10px">Todavía no está a la venta. El plan para corredores ya lo podés usar gratis mientras lo probamos.</p><div class="pbtns"><button class="btn" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
+function adPlus(){modal(`<h2>La Forja de Kira Plus</h2><ul class="rul" style="margin-top:8px;padding-left:20px"><li>Sin anuncios que aparezcan solos.</li><li>Plan para preparar una carrera.</li><li>Desafío del mes, con premio a elección.</li><li>Contador de calorías con fotos.</li></ul><p class="tag" style="margin-top:10px">Todavía no está a la venta. El plan para corredores y el desafío del mes ya los podés usar gratis mientras los probamos.</p><div class="pbtns"><button class="btn" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
 document.querySelectorAll('.adoff button').forEach(b=>b.onclick=adPlus);
+
+/* ---------- desafío del mes (Plus): 12 entrenamientos y elegís entre puntos o un premio que no sea legendario ---------- */
+const DMETA=12,DPTS=40;
+const mesHoy=()=>today().slice(0,7),mesAnt=()=>addD(mesHoy()+'-01',-1).slice(0,7),mesNom=m=>new Date(m+'-15T12:00').toLocaleDateString('es-AR',{month:'long'});
+const desaOn=()=>gachaOn()&&plusOk();
+/* cuenta los mismos días que dan puntos: uno por día, con 3 series o una corrida de 10 minutos */
+const desaN=m=>Object.entries(diasSer()).filter(([d,n])=>n>=3&&d.slice(0,7)===m).length;
+const desaCob=m=>!!(gl().dm||{})[m];
+/* el premio del mes pasado se puede retirar durante todo el mes siguiente */
+const desaPend=()=>desaOn()?[mesAnt(),mesHoy()].filter(m=>desaN(m)>=DMETA&&!desaCob(m)):[];
+const desaIds=()=>Object.keys(RAR).filter(id=>RAR[id]<3&&!has(id)).sort((a,b)=>RAR[b]-RAR[a]);
+function desaCard(){
+ if(!desaOn())return '';const P=desaPend(),m=P[0]||mesHoy(),n=desaN(m),f=DMETA-n,h=new Date(),q=new Date(h.getFullYear(),h.getMonth()+1,0).getDate()-h.getDate()+1-(diasSer()[today()]>=3?1:0);
+ return `<div class="box desa${P.length?' key':''}"><div class="dtop"><b>Desafío de ${mesNom(m)}</b><span class="tag">Plus · gratis mientras lo probamos</span></div>
+ ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} puntos ✦</button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
+ :desaCob(m)?`<p>Ya retiraste el premio de este mes. El próximo desafío empieza el 1.</p>`
+ :`<div class="mbar pfl"><i style="width:${Math.min(100,n/DMETA*100)}%"></i></div><p>${n} de ${DMETA} días entrenados.${f<=q?'':' Este mes ya no alcanzan los días: el 1 empieza otro.'}</p><p class="tag">Si llegás, elegís entre ${DPTS} puntos o un premio común, raro o épico. Los legendarios solo salen en las tiradas.</p>`}</div>`}
+/* marca el mes como retirado y entrega en el mismo guardado: nunca se cobra dos veces */
+function desaDar(m,f){if(!desaPend().includes(m))return false;const g=gm();g.dm={...(g.dm||{}),[m]:1};f(g);saveSet();return true}
+function desaPuntos(){const m=desaPend()[0];if(!m)return;modal(`<h2>¿Sumar ${DPTS} puntos?</h2><p class="tag">Alcanza para ${DPTS/TIRADA} tiradas. Es en lugar del premio a elección de ${mesNom(m)}.</p><div class="pbtns"><button class="btn sec" id="mNo">Volver</button><button class="btn" id="mYes">Sumar</button></div>`);
+ $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();if(desaDar(m,g=>{g.a=(g.a||0)+DPTS}))toast('+'+DPTS+' puntos ✦');renderPrz()}}
+function desaElegir(sc){
+ const m=desaPend()[0],L=desaIds();if(!m||!L.length)return;
+ modal(`<h2>Elegí tu premio</h2>${[2,1,0].map(t=>{const T=L.filter(id=>RAR[id]===t);return T.length?`<p class="sect"><span class="tier t${t}">${TIER[t].n}</span></p><div class="pzg cat eleg">${T.map(id=>`<button class="pz" data-dp="${id}">${dibujo(id)}<b>${nomDe(id)}</b></button>`).join('')}</div>`:''}).join('')}<div class="pbtns"><button class="btn sec" id="mNo">Volver</button></div>`);
+ $('#modalIn').scrollTop=sc||0;$('#mNo').onclick=closeModal;
+ $('#modalIn').onclick=e=>{const b=e.target.closest('[data-dp]');if(b)desaVer(m,b.dataset.dp,$('#modalIn').scrollTop)}}
+function desaVer(m,id,sc){
+ const o={...rdDe(),[slotDe(id)]:id};if(id==='c_maid')o.kg='';
+ modal(`<div class="wonk t${RAR[id]}">${rotulo(id)}${kView(kJunta(o),o.ka,o.kf)}<h2>${nomDe(id)}</h2><p class="tag">${KSL[slotDe(id)]}</p></div><div class="pbtns"><button class="btn sec" id="mNo">Ver otros</button><button class="btn" id="mYes">Elegir este</button></div>`);
+ $('#modalIn').scrollTop=0;$('#mNo').onclick=()=>desaElegir(sc);
+ $('#mYes').onclick=()=>{if(RAR[id]>2||has(id)||!desaDar(m,g=>{g.own=[...g.own,id]}))return closeModal();renderPrz();revelar([id])}}
+/* aviso al guardar el entrenamiento que completa el desafío */
+const desaAntes=()=>desaOn()?desaN(mesHoy()):DMETA,desaMsg=a=>desaOn()&&a<DMETA&&desaN(mesHoy())>=DMETA&&!desaCob(mesHoy())?' ¡Cumpliste el desafío del mes! Elegí tu premio en Tiradas.':'';
 
 /* ---------- implementos y aparatos ---------- */
 function ims(e){return !e?[]:e.im||(e.db?[{t:'db'}]:[])}
@@ -3475,7 +3511,7 @@ function cleanData(){
  S.wd=[...new Set(arr(S.wd).filter(g=>Number.isInteger(g)&&g>=0&&g<7))];if(!S.wd.length)S.wd=D.wd;
  S.eq=arr(S.eq).filter(k=>EQ.some(x=>x[0]===k));
  if(!LENS[S.len])S.len=D.len;if(!GOALS[S.goal])S.goal=D.goal;if(!SPLITS[S.split])S.split=D.split;
- S.hurt=arr(S.hurt).filter(h=>HURT[h]);if(!obj(S.gm))delete S.gm;else S.gm={sp:Math.max(0,num(S.gm.sp,0)),own:[...new Set(arr(S.gm.own))].filter(x=>RAR[x]!==undefined),pit:Math.max(0,num(S.gm.pit,0)),t:Math.max(0,num(S.gm.t,0)),a:Math.max(0,num(S.gm.a,0)),ad:typeof S.gm.ad==='string'?S.gm.ad:''};RKS.forEach(k=>{if(S[k]&&!(slotDe(S[k])===k&&has(S[k])))S[k]=''});
+ S.hurt=arr(S.hurt).filter(h=>HURT[h]);if(!obj(S.gm))delete S.gm;else S.gm={sp:Math.max(0,num(S.gm.sp,0)),own:[...new Set(arr(S.gm.own))].filter(x=>RAR[x]!==undefined),pit:Math.max(0,num(S.gm.pit,0)),t:Math.max(0,num(S.gm.t,0)),a:Math.max(0,num(S.gm.a,0)),dm:Object.fromEntries(Object.keys(obj(S.gm.dm)?S.gm.dm:{}).filter(k=>/^\d{4}-\d\d$/.test(k)).sort().slice(-24).map(k=>[k,1])),ad:typeof S.gm.ad==='string'?S.gm.ad:''};RKS.forEach(k=>{if(S[k]&&!(slotDe(S[k])===k&&has(S[k])))S[k]=''});
  if(!okBd(S.bd))S.bd='';S.hcm=okH(+S.hcm)?+S.hcm:0;S.gkg=okKg(+S.gkg)?+S.gkg:0;
  S.inc=arr(S.inc).filter(g=>GRP[g]);S.pri=arr(S.pri).filter(g=>GRP[g]);if(S.cday&&!obj(S.cday))S.cday={};
  S.hh=Math.min(23,Math.max(0,num(S.hh,18)));S.mm=Math.min(59,Math.max(0,num(S.mm,0)));S.lv=[0,1,2,3].includes(S.lv)?S.lv:0;S.wk=[0,1,2,3,4].includes(S.wk)?S.wk:0;
@@ -3711,7 +3747,7 @@ function buzz(ms){try{if(N&&N.vibrate)N.vibrate(ms);else if(navigator.vibrate)na
 function say(t){}
 function hush(){}
 const keepOn=v=>{try{N&&N.keep&&N.keep(v)}catch(e){}};
-function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2400)}
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',Math.max(2400,t.length*60))}
 function syncNative(){
  if(!N)return;
  try{
@@ -4187,12 +4223,12 @@ function finish(){
  $('#feel').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;feel=+b.dataset.f;document.querySelectorAll('#feel button').forEach(x=>x.classList.toggle('on',x===b));const kr=document.querySelector('#player .krow');if(kr){const m=feel>=3?'uf':'gracias';kr.querySelector('.kanim').outerHTML=kiraSvg(m);ksayV(feel===4?gv('uf'):feel===3?'intenso':feel===1?(canUp?'facil':gv('gracias')):gv('gracias'));kr.querySelector('.ksay').textContent=feel===4?'Uf... ¡pero lo diste todo, '+compa()+'!':feel===3?'Uf, ¡qué intenso! Descansá bien.':feel===1?(canUp?'¿Muy fácil? ¡La próxima subimos el peso!':'¿Muy fácil? ¡La próxima te la hago más difícil!'):'¡Gracias por entrenar conmigo, '+compa()+'!'}};
  dobPone(W,{id:'_',date:W.day||today(),ts:Date.now(),dur,sets:W.sets},saveW);
  $('#fSave').onclick=()=>{
-  const w=W,e0=earned(),s={id:Date.now().toString(36),date:W.day||today(),ts:W.last||Date.now(),src:W.src,si:W.si,title:W.sess.n,week:W.week,lv:level(),dur,sets:W.sets,feel,note:$('#note').value.trim()};if(W.sess.rk)s.rk=W.sess.rk;
+  const w=W,dz=desaAntes(),e0=earned(),s={id:Date.now().toString(36),date:W.day||today(),ts:W.last||Date.now(),src:W.src,si:W.si,title:W.sess.n,week:W.week,lv:level(),dur,sets:W.sets,feel,note:$('#note').value.trim()};if(W.sess.rk)s.rk=W.sess.rk;
   log.push(s);log.sort((a,b)=>a.ts-b.ts);if(!LS.set('log',log)){log=log.filter(x=>x!==s);return toast('No se pudo guardar: liberá espacio en el teléfono y tocá Guardar de nuevo')}syncNative();
   if(W.si!=null)selS=nextIdx();
   const ep=earned()-e0,ex=dobCobra(w,ep);closePlayer();
   const tip=feel===1?(canUp?'Anotado: la próxima te subo el peso.':'Anotado: la próxima te pido más repeticiones.'):feel===4?'Anotado: la próxima no te subo la exigencia.':'Guardado. ¡Buen trabajo!';
-  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+(ep+ex)+' puntos ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de puntos de esta semana.':' Los puntos de este día ya los tenías.'):''));
+  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+(ep+ex)+' puntos ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de puntos de esta semana.':' Los puntos de este día ya los tenías.'):'')+desaMsg(dz));
  };
  });
 }
@@ -4254,7 +4290,7 @@ const SPG={
   +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.3</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.4</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
