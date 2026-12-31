@@ -473,6 +473,31 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
 .forj canvas{max-width:42vh}}
 /* iPhone: la fecha no se sale del recuadro */
 @supports (-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:48px;max-width:100%}}
+/* ajustes: menú corto con tarjetas */
+#setView{padding-top:6px}
+.ajt{margin:20px 4px 8px;font-size:14px;font-weight:700;color:var(--mut)}
+.ajc{background:var(--sf);border-radius:18px;overflow:hidden;margin-top:12px}.ajt+.ajc{margin-top:0}
+.ajf{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:11px 16px;text-align:left;color:var(--ink);background:none;position:relative}
+.ajf+.ajf::before{content:'';position:absolute;top:0;left:16px;right:0;height:1px;background:var(--sf2)}
+.ajf>span{flex:1;min-width:0;overflow-wrap:anywhere}.ajf b{display:block;font-size:16px;font-weight:700;line-height:1.3}.ajf small{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:2px;font-weight:400}
+.ajf>em{font-style:normal;font-size:24px;line-height:1;color:var(--mut)}button.ajf:active{background:var(--sf2)}
+.aji{flex:none;width:38px;height:38px;border-radius:11px;background:var(--red);display:grid;place-items:center}.aji svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ajf .btn{flex:none;width:auto}
+.ajd{min-height:52px}.ajd>span{flex:none;color:var(--mut);font-size:15px}.ajd b{flex:1;text-align:right;font-size:15px;min-width:0}
+.ajl{color:var(--red2)}body.lt .ajl{color:var(--red)}.ajw{color:#ff7a7a}body.lt .ajw{color:#c62828}
+.ajx{padding:14px 16px}.ajx.swatches{margin:0}
+.ajo{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mut)}[aria-checked=true] .ajo{border:7px solid var(--red)}
+.ajb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ajb button{min-height:64px;border-radius:16px;font-weight:700;font-size:15px;border:2px solid #8886}.ajb .on{border:3px solid var(--red)}
+.ajn{margin:0;padding:14px 18px 14px 36px;line-height:1.45;font-size:15px}.ajn li+li{margin-top:9px}
+.ajp{margin:14px 4px 0;line-height:1.45}
+#setView>.btn{margin-top:14px;width:100%}.ajr{color:#ff7a7a!important}body.lt .ajr{color:#c62828!important}
+.ajv{display:block;color:#fff;font-size:15px;font-weight:700;min-height:40px;margin:-10px 0 0 -4px;padding:0 12px 0 4px;background:none}
+#setView input.switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:31px;margin:0;border-radius:99px;background:#7d7a75;position:relative;transition:background .15s}
+#setView input.switch::after{content:'';position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:transform .15s}
+#setView input.switch:checked{background:var(--red)}#setView input.switch:checked::after{transform:translateX(21px)}
+#setView input.switch:focus-visible,.ajf:focus-visible{outline:3px solid var(--red2);outline-offset:-3px}
+@media(max-width:345px){#rpG{padding:0 10px;font-size:13px}}
+@media(max-width:345px){.ajf:has(.btn) .aji{display:none}.ajf:has(.btn){gap:10px}}
 </style>
 </head>
 <body>
@@ -489,7 +514,7 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
   <section id="vLib" hidden><header><small>Biblioteca y tus rutinas</small><h1>Ejercicios</h1></header><div class="wrap" id="libView"></div></section>
   <section id="vProg" hidden><header><small>Tu constancia</small><h1>Progreso</h1></header><div class="wrap" id="progView"></div></section>
   <section id="vPerf" hidden><header><small>Tus datos y tu evolución</small><h1>Perfil</h1></header><div class="wrap" id="perfView"></div></section>
-  <section id="vSet" hidden><header><small>Plan, avisos y datos</small><h1>Ajustes</h1></header><div class="wrap" id="setView"></div></section>
+  <section id="vSet" hidden><header id="setHd"></header><div class="wrap" id="setView"></div></section>
 </div>
 <nav id="nav">
   <button data-v="vHome" class="on"><svg viewBox="0 0 24 24"><path d="M3 9h3v6H3zM18 9h3v6h-3zM6 12h12M6 7v10M18 7v10"/></svg>Rutina</button>
@@ -2101,10 +2126,10 @@ function renderRop(){const el=$('#prz'),va=el.querySelector('.kview canvas'),sc=
  const de=k=>Object.entries(PRZ).filter(([,p])=>p.k===k).map(([id,p])=>[id,p.n]);
  const L=RTB==='ropa'?[['','Original'],...Object.entries(CJ)]:RTB==='pelo'?[['','Azul noche'],...Object.entries(PEL)]:RTB==='gorro'?[['','Sin nada'],...Object.entries(GOR)]:RTB==='lentes'?[['','Sin nada'],...Object.entries(LEN)]:RTB==='aura'?[['','Sin efecto'],...de('aura')]:[['','Original'],...de('fondo')];
  const ic=id=>RTB==='ropa'||RCAB()?mini(id):RTB==='aura'?`<i class="pzi aura${id?' au au-'+id:''}"></i>`:`<i class="pzi fondo" style="background:radial-gradient(circle,${id?PRZ[id].bg:'#7d879b 0%,#535b6b 55%,#343842 100%'})"></i>`;
- el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Ir al gacha, tenés ${pts(chis())}">✦ ${mil(chis())} · Gacha</button></div>
+ el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Ropero</h3><button class="pill on" id="rpG" aria-label="Ir a las tiradas, tenés ${pts(chis())}">✦ ${mil(chis())} · Tiradas</button></div>
  <div class="rvis">${rdVista()}</div>
  <div class="rtabs" role="tablist">${Object.entries(RTABS).map(([k,t])=>`<button class="pill ${RTB===k?'on':''}" role="tab" aria-selected="${RTB===k}" data-rt="${k}">${t}</button>`).join('')}</div>
- <p class="tag">${RTB==='aura'?'Se ve alrededor de Kira en el inicio.':RTB==='fondo'?'Se ve detrás de Kira en los ejercicios.':'Tocá para probárselo. Cuando guardes, lo vas a ver en el inicio y en todos los ejercicios.'}${L.some(([id])=>!has(id))?' Lo que tiene candado se desbloquea en el gacha.':''}</p>
+ <p class="tag">${RTB==='aura'?'Se ve alrededor de Kira en el inicio.':RTB==='fondo'?'Se ve detrás de Kira en los ejercicios.':'Tocá para probárselo. Cuando guardes, lo vas a ver en el inicio y en todos los ejercicios.'}${L.some(([id])=>!has(id))?' Lo que tiene candado lo ganás en las tiradas.':''}</p>
  <div class="pzg rop">${L.map(([id,n])=>{const on=RD[sl]===id||(!id&&RTB==='ropa'&&!CJ[RD.kt]);return `<button class="pz ${on?'on':''} ${has(id)?'':'lock'}" aria-pressed="${on}" data-rp="${id}">${ic(id)}<b>${n}</b>${has(id)?'':rotulo(id)+'<span class="sr">Bloqueado</span>'}</button>`}).join('')}</div>
  <div class="rbar"><button class="btn sec" id="rpNo">Cancelar</button><button class="btn" id="rpOk">Guardar</button></div>`;rdBotones();el.scrollTop=sc;const tb=el.querySelector('.rtabs'),a=tb.querySelector('.on');tb.scrollLeft=a.offsetLeft-tb.offsetLeft-60;/* sigue el mismo dibujo, sin parpadear */if(va){const n=el.querySelector('.kview canvas');va.dataset.kt=n.dataset.kt;n.replaceWith(va)}}
 function rdBotones(){const c=rdCambio(),b=c&&rdBloq().length>0;$('#rpNo').disabled=!c;$('#rpOk').disabled=!c||b;$('#rpOk').textContent=b?'Bloqueado':'Guardar'}
@@ -2333,9 +2358,8 @@ function accBack(){
  return false;
 }
 function accBox(){
- return accOn()?`<div class="set"><span>${esc(ACC.email||'Tu cuenta')}</span><button class="btn sec sm" id="accOut">Cerrar sesión</button></div><p class="tag" id="accSt" role="status">${accText()}</p>
-<div class="pbtns" style="margin-top:8px"><button class="btn sec sm" id="accSync">Sincronizar ahora</button><button class="btn sec sm" id="accDel">Borrar cuenta</button></div>`
- :`<div class="set"><span>${ACC?'Se cerró tu sesión. Volvé a entrar para seguir guardando.':'Sin cuenta: tus datos están solo en este teléfono.'}</span><button class="btn sm" id="accIn">Entrar</button></div>`;
+ return caja('',`<div class="ajf">${icoS('cuenta')}<span><b>${esc(ACC.email||'Tu cuenta')}</b><small id="accSt" role="status">${accText()}</small></span></div><button class="ajf" id="accSync"><span><b class="ajl">Sincronizar ahora</b></span></button>`)
+ +caja('','<button class="ajf" id="accOut"><span><b>Cerrar sesión</b><small>Tus datos quedan guardados en tu cuenta</small></span><em>›</em></button><button class="ajf" id="accDel"><span><b class="ajw">Borrar cuenta</b><small>Borra tu cuenta y todo lo guardado en la nube</small></span><em>›</em></button>');
 }
 function accBind(){
  const on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
@@ -2834,7 +2858,7 @@ function openPrz(){if(!gachaOn())return;VG=true;$('#prz').innerHTML='';$('#prz')
 const pct=x=>(x>=10||x===0||Number.isInteger(x)?Math.round(x):x.toFixed(1).replace('.',','))+' %';
 function renderPrz(){
  const el=$('#prz'),sc=el.scrollTop;if(!VG||!el.classList.contains('open'))return;const c=chis(),ids=Object.keys(RAR),q=ids.filter(id=>!has(id)).length,P=probs(),n5=Math.min(5,q),alto=faltan(2).length+faltan(3).length,fs=SEGURO-(gl().pit||0);
- el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Gacha</h3><b class="chn">✦ ${mil(c)}</b></div>
+ el.innerHTML=`<div class="obtop"><button class="pill" id="pzX">Volver</button><h3 style="flex:1">Tiradas</h3><b class="chn">✦ ${mil(c)}</b></div>
  ${kView(kPuesto(),S.ka,S.kf)}
  ${q?`<div class="pbtns gbt"><button class="btn" id="pzC" ${c<TIRADA?'disabled':''}>1 tirada<small>✦ ${TIRADA}</small></button>${n5>1?`<button class="btn" id="pz5" ${c<n5*TIRADA?'disabled':''}>${n5} tiradas<small>✦ ${n5*TIRADA}</small></button>`:''}</div>
  <p class="tag">${c<TIRADA?'Te faltan '+pts(TIRADA-c)+' para una tirada. ':''}Siempre sale algo que no tenés.${alto?fs<=1?' La próxima es épica o legendaria, seguro.':' En '+fs+' tiradas como mucho te toca algo épico o legendario.':''}</p>`:'<p class="tag"><b>¡Tenés todo el ropero de Kira!</b></p>'}
@@ -3186,7 +3210,7 @@ const WEEKS=[
 ];
 const LEVELS=[
  {n:'Nivel 1 · Base',d:'Aprendé los movimientos y encontrá tus pesos.'},
- {n:'Nivel 2 · Volumen',d:'+1 serie en los ejercicios compuestos y variantes más difíciles en los de peso corporal.'},
+ {n:'Nivel 2 · Volumen',d:'Una serie más en los ejercicios principales y variantes más difíciles en los de peso corporal.'},
  {n:'Nivel 3 · Intensidad',d:'Bajadas lentas de 3 segundos y 15 s menos de descanso.'}
 ];
 const perCycle=()=>Math.max(1,S.wd.length)*4;
@@ -3746,60 +3770,58 @@ $('#vProg').onclick=e=>{
 };
 
 /* ---------- ajustes ---------- */
+/* menú corto: cada fila abre su propia pantalla (SP). '' es el menú */
+let SP='';
+const ICO={plan:'<path d="M3 9h3v6H3zM18 9h3v6h-3zM6 12h12M6 7v10M18 7v10"/>',nivel:'<path d="M4 20v-5M10 20v-9M16 20V7M21 4l-5 3"/>',color:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><path d="M7.5 12h.01M10 7.5h.01M15 7.5h.01"/>',aviso:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',kira:'<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',datos:'<path d="M12 3v11M8 10l4 4 4-4M4 17v4h16v-4"/>',cuenta:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>'};
+const icoS=k=>`<i class="aji"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></i>`;
+const fila=(k,t,d)=>`<button class="ajf" data-sp="${k}">${icoS(k)}<span><b>${t}</b><small>${d}</small></span><em aria-hidden="true">›</em></button>`;
+const llave=(id,t,d,on)=>`<label class="ajf" for="${id}"><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span><input type="checkbox" class="switch" id="${id}" ${on?'checked':''}></label>`;
+const caja=(t,h)=>`${t?`<p class="ajt">${t}</p>`:''}<div class="ajc">${h}</div>`;
+function ajIr(k){SP=k;renderSet();scrollTo(0,0)}
+const SPT={cuenta:'Mi cuenta',plan:'Mi plan',nivel:'Dificultad',color:'Colores',aviso:'Avisos y sonido',kira:'Kira',info:'Cómo funciona',datos:'Mis datos'};
+const diasS=()=>[1,2,3,4,5,6,0].filter(g=>S.wd.includes(g)).map(g=>DN[g].slice(0,3)).join(', ');
+const lugS=()=>S.place==='gym'?'Gimnasio':'Casa';
+const SPG={
+ '':()=>{const hh=String(S.hh).padStart(2,'0')+':'+String(S.mm).padStart(2,'0'),nv=LEVELS[level()-1].n.split(' · ');
+  return caja('',accOn()?fila('cuenta',esc(S.name||'Mi cuenta'),esc(ACC.email||'')):`<div class="ajf">${icoS('cuenta')}<span><b>${esc(S.name||'Mi cuenta')}</b><small>${ACC?'Se cerró tu sesión. Entrá para seguir guardando.':'Tus datos están solo en este teléfono'}</small></span><button class="btn sm" id="accIn">Entrar</button></div>`)
+  +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
+  +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
+  +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 7.6</p>'},
+ cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
+ plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
+  +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
+ nivel:()=>`<p class="tag ajp">Elegí qué tan exigentes son tus rutinas.</p><div class="ajc" id="lvSel" role="radiogroup">${[['Automática',`Recomendada. Sube sola cada 4 semanas (${perCycle()} entrenamientos). Ahora estás en nivel ${level()}.`],...LEVELS.map(x=>[x.n,x.d])].map(([t,d],i)=>`<button class="ajf" role="radio" aria-checked="${(S.lv||0)===i}" data-lv="${i}"><span><b>${t}</b><small>${d}</small></span><i class="ajo"></i></button>`).join('')}</div>`,
+ color:()=>caja('Color principal',`<div class="swatches ajx">${Object.entries(THEMES).map(([k,t])=>`<button class="sw2 ${(THEMES[S.th]?S.th:'azul')===k?'on':''}" data-th="${k}" style="--c:${t[1]}" aria-label="${t[0]}"><i></i><span>${t[0]}</span></button>`).join('')}</div>`)
+  +`<p class="ajt">Fondo</p><div class="ajb">${Object.entries(BGS).map(([k,b])=>`<button class="${(S.bgm||'dark')===k?'on':''}" data-bgm="${k}" style="background:${b[1].bg};color:${b[1].ink}">${b[0]}</button>`).join('')}</div>`,
+ aviso:()=>{const hh=String(S.hh).padStart(2,'0')+':'+String(S.mm).padStart(2,'0');
+  return (N?caja('Recordatorio',llave('nOn','Avisarme cuando toca entrenar',diasS(),S.notif)+(S.notif?`<label class="ajf" for="nT"><span><b>Hora del aviso</b></span><input type="time" id="nT" value="${hh}"></label><button class="ajf" id="nTest"><span><b class="ajl">Probar cómo llega el aviso</b></span></button>`:'')):'')
+  +caja('Durante el entrenamiento',(N&&N.rest?llave('rOn','Avisarme cuando termina el descanso','Si salís de la app mientras descansás',S.rnot!==false):'')+llave('bOn','Sonidos','Temporizador y tiradas de premios',S.beep))
+  +(N?'':'<p class="tag ajp">El recordatorio diario por ahora está solo en la app de Android.</p>')},
+ kira:()=>caja('',llave('kOn','Mostrar a Kira','En la pantalla de inicio',S.kira!==false)+llave('kVoz','Voz de Kira','Cuando la tocás y al entrenar',S.kvoz!==false)),
+ info:()=>caja('Cuándo subir el peso','<ol class="ajn"><li>Empezá con un peso que puedas controlar bien.</li><li>Cuando llegás al <b>máximo de repeticiones en todas las series</b>, la app te sube el peso.</li><li>Si no tenés más peso, te pide más repeticiones, después bajar más lento y al final un ejercicio más difícil.</li><li>Las últimas 2 repeticiones de cada serie tienen que costar.</li></ol>')
+  +caja('Qué cambia cada semana',[['Semana 1','Arrancás tranquilo'],['Semana 2','Más repeticiones'],['Semana 3','Una serie más'],['Semana 4','Más liviana, para recuperarte']].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
+  +'<p class="tag ajp">Después de la semana 4 vuelve a empezar. Lo que contestás en "¿Cómo te sentiste?" ajusta la exigencia. Si parás dos semanas o más, volvés con menos peso.</p>',
+ datos:()=>caja('Copia de seguridad','<button class="ajf" id="bak"><span><b>Guardar una copia</b><small>Un archivo con tus rutinas y tu progreso</small></span><em>›</em></button><button class="ajf" id="res"><span><b>Restaurar una copia</b><small>Para cambiar de teléfono o reinstalar</small></span><em>›</em></button>')
+  +caja('Borrar',`<button class="ajf" id="wipe"><span><b class="ajw">Borrar historial</b><small>${log.length?log.length+(log.length===1?' entrenamiento guardado':' entrenamientos guardados'):'No hay entrenamientos guardados'}</small></span><em>›</em></button>`)
+};
 function renderSet(){
- const hh=String(S.hh).padStart(2,'0')+':'+String(S.mm).padStart(2,'0');
- $('#setView').innerHTML=`
- <h3>Tu cuenta</h3>
- ${accBox()}
- <h3 style="margin-top:18px">Tu perfil</h3>
- <div class="set"><span>${esc(S.name||'Sin nombre')} · ${S.gen==='f'?'Mujer':'Hombre'}</span><button class="btn sec sm" id="profGo">Ver</button></div>
- <h3 style="margin-top:18px">Tu plan</h3>
- <div class="set"><span>${S.place==='gym'?'Gimnasio':'Casa'} · ${S.wd.length} días · ${S.mode==='custom'?'Personalizada':LENS[S.len].n+' · '+GOALS[S.goal].n}</span><button class="btn sec sm" id="redo2">Cambiar</button></div>
- <button class="btn sec sm" id="reset" style="margin-top:10px;color:var(--red2)">Borrar mi plan y empezar de nuevo</button>
- <h3 style="margin-top:18px">Colores</h3>
- <p class="tag">Color principal</p>
- <div class="swatches">${Object.entries(THEMES).map(([k,t])=>`<button class="sw2 ${(THEMES[S.th]?S.th:'azul')===k?'on':''}" data-th="${k}" style="--c:${t[1]}" aria-label="${t[0]}"><i></i><span>${t[0]}</span></button>`).join('')}</div>
- <p class="tag" style="margin-top:10px">Fondo</p>
- <div class="weeks dk" style="margin:8px 0">${Object.entries(BGS).map(([k,b])=>`<button class="${(S.bgm||'dark')===k?'on':''}" data-bgm="${k}">${b[0]}</button>`).join('')}</div>
- <div class="set"><label for="kOn">Mostrar a Kira en la pantalla principal</label><input type="checkbox" class="switch" id="kOn" ${S.kira!==false?'checked':''}></div>
- <div class="set"><label for="kVoz">Voz de Kira cuando la tocás</label><input type="checkbox" class="switch" id="kVoz" ${S.kvoz!==false?'checked':''}></div>
- <h3 style="margin-top:18px">Recordatorio</h3>
- ${N?`<div class="set"><label for="nOn">Avisarme los días de entrenamiento (${[1,2,3,4,5,6,0].filter(g=>S.wd.includes(g)).map(g=>DN[g].slice(0,3)).join(' ')})</label><input type="checkbox" class="switch" id="nOn" ${S.notif?'checked':''}></div>
- <div class="set"><label for="nT">Hora del aviso</label><input type="time" id="nT" value="${hh}"></div>`:'<p class="tag">En esta versión web los avisos diarios no están disponibles (sólo en la app de Android).</p>'}
- ${N&&N.rest?`<div class="set"><label for="rOn">Aviso de descanso si salís de la app</label><input type="checkbox" class="switch" id="rOn" ${S.rnot!==false?'checked':''}></div>`:''}
- <div class="set"><label for="bOn">Sonido del temporizador y del gacha</label><input type="checkbox" class="switch" id="bOn" ${S.beep?'checked':''}></div>
- 
- ${N?'<button class="btn sec sm" id="nTest" style="margin-top:10px">Probar notificación</button>':''}
- <p class="sect">Niveles</p>
- <p class="tag">Cada ciclo de 4 semanas (${perCycle()} entrenamientos) subís de nivel automáticamente. También lo podés fijar.</p>
- <div class="weeks dk" id="lvSel" style="margin:8px 0">${['Auto',1,2,3].map((x,i)=>`<button class="${(S.lv||0)===i?'on':''}" data-lv="${i}">${i?'Nivel '+x:'Automático'}</button>`).join('')}</div>
- <div class="prog">${LEVELS.map((x,i)=>`<div><b>Nivel ${i+1}</b><span style="width:${60+i*20}%;${i+1===level()?'':'opacity:.55'}">${x.n.split(' · ')[1]}</span></div>`).join('')}</div>
- <p class="tag" style="margin-top:6px">${LEVELS[level()-1].d}</p>
- <p class="sect">Ciclo de 4 semanas</p>
- <div class="prog">${WEEKS.map((x,i)=>`<div><b>${x.n}</b><span style="width:${[60,75,90,50][i]}%">${['Base','+ repeticiones','+1 serie','Descarga'][i]}</span></div>`).join('')}</div>
- <p class="sect">Cómo progresar: doble progresión</p>
- <ul class="ul"><li>Cada ejercicio tiene un rango (por ejemplo 8–12). Empezá con un peso que te deje hacer la parte baja con buena técnica.</li><li>Cuando completás <b>todas</b> las series en la parte alta del rango, la app te sube el peso la próxima vez.</li><li>Si no podés cambiar el peso, primero te pide más repeticiones, después bajar en 3 segundos y al final un ejercicio más difícil.</li><li>Lo que contestás en "¿Cómo te sentiste?" cuenta: si fue muy fácil sube la exigencia y si fue al límite la mantiene.</li><li>Si dejás de entrenar dos semanas o más, volvés con menos peso.</li><li>Las últimas 2 repeticiones de cada serie tienen que costar.</li></ul>
- <p class="sect">Datos</p>
- <div class="pbtns"><button class="btn sec sm" id="bak">Guardar respaldo</button><button class="btn sec sm" id="res">Restaurar</button></div>
- <p class="tag" style="margin-top:8px">El respaldo es un archivo con tus rutinas y tu progreso. Sirve para cambiar de teléfono o reinstalar la app.</p><button class="btn sec sm" id="wipe" style="margin-top:10px">Borrar historial</button>
- <p class="tag" style="margin-top:14px">Consultá a un médico antes de empezar si tenés alguna lesión o condición de salud.</p>`;
- if($('#nOn'))$('#nOn').onchange=e=>{S.notif=e.target.checked;saveSet();if(S.notif&&N&&N.askPermission)N.askPermission();toast(S.notif?'Recordatorio activado':'Recordatorio apagado')};
- if($('#nT'))$('#nT').onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.hh=h;S.mm=m||0;saveSet();toast('Aviso a las '+e.target.value)};
- if($('#rOn'))$('#rOn').onchange=e=>{S.rnot=e.target.checked;saveSet();if(S.rnot&&N.askPermission)N.askPermission()};
- $('#bOn').onchange=e=>{S.beep=e.target.checked;saveSet()};
- 
- $('#lvSel').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.lv=+b.dataset.lv;saveSet();renderSet();toast(S.lv?'Nivel '+S.lv+' fijado':'Nivel automático: '+level())};
- accBind();
- $('#redo2').onclick=openOnb;
- $('#profGo').onclick=()=>show('vPerf');$('#kOn').onchange=e=>{S.kira=e.target.checked;saveSet()};$('#kVoz').onchange=e=>{S.kvoz=e.target.checked;saveSet();if(S.kvoz)kiraVoice('train',0)};
+ if(!SPG[SP])SP='';const h=SPG[SP]();
+ $('#setHd').innerHTML=SP?`<button class="ajv" id="ajV">‹ Ajustes</button><h1>${SPT[SP]}</h1>`:'<h1>Ajustes</h1>';
+ $('#setView').innerHTML=h;const on=(q,f)=>{const e=$(q);if(e)e.onclick=f},ch=(q,f)=>{const e=$(q);if(e)e.onchange=f};
+ on('#ajV',()=>ajIr(''));document.querySelectorAll('#setView [data-sp]').forEach(b=>b.onclick=()=>ajIr(b.dataset.sp));accBind();
+ ch('#nOn',e=>{S.notif=e.target.checked;saveSet();if(S.notif&&N&&N.askPermission)N.askPermission();renderSet();toast(S.notif?'Recordatorio activado':'Recordatorio apagado')});
+ ch('#nT',e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.hh=h;S.mm=m||0;saveSet();toast('Aviso a las '+e.target.value)});
+ ch('#rOn',e=>{S.rnot=e.target.checked;saveSet();if(S.rnot&&N.askPermission)N.askPermission()});
+ ch('#bOn',e=>{S.beep=e.target.checked;saveSet()});ch('#kOn',e=>{S.kira=e.target.checked;saveSet()});ch('#kVoz',e=>{S.kvoz=e.target.checked;saveSet();if(S.kvoz)kiraVoice('train',0)});
+ on('#lvSel',e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.lv=+b.dataset.lv;saveSet();renderSet();toast(S.lv?'Nivel '+S.lv+' fijado':'Dificultad automática')});
+ on('#redo2',openOnb);on('#nTest',()=>{try{N.askPermission();N.test()}catch(e){}});
  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.th=b.dataset.th;saveSet();applyTheme();renderSet()});
  document.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>{S.bgm=b.dataset.bgm;saveSet();applyTheme();renderSet()});
- 
- $('#reset').onclick=()=>{modal(`<h3>¿Borrar tu plan?</h3><p class="tag">Se borran tus respuestas y la rutina ${S.mode==='custom'?'personalizada':'automática'}, y volvés a elegir desde el principio. Tu historial de entrenamientos y tus récords se mantienen.</p>${CR.length?`<label class="chk"><input type="checkbox" id="rstCR">Borrar también mis rutinas personalizadas (${CR.length})</label>`:''}<div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Borrar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#rstCR')&&$('#rstCR').checked){CR=[];saveCR()}Object.assign(S,{ok:false,mode:'auto',plan:null,src:'gen',place:'home',eq:['db1'],adj:true,wd:[1,2,3,4,5],len:'normal',goal:'musculo',exp:'beg',split:'auto',lv:0,wk:0,cday:{}});saveSet();closeModal();selS=0;show('vHome');openOnb();toast('Plan borrado')}};
- if(N&&$('#nTest'))$('#nTest').onclick=()=>{try{N.askPermission();N.test()}catch(e){}};
- $('#bak').onclick=()=>{const txt=JSON.stringify({v:1,log,CR,BW,S});if(N&&N.saveFile){N.saveFile('forja-respaldo-'+today()+'.json',txt);return}const done=()=>toast('Respaldo copiado: pegalo en una nota o mandatelo');try{navigator.clipboard.writeText(txt).then(done,()=>{modal(`<h3>Respaldo</h3><textarea style="min-height:160px">${esc(txt)}</textarea><div class="pbtns"><button class="btn" id="mOk">Listo</button></div>`);$('#mOk').onclick=closeModal})}catch(e){}};
- $('#res').onclick=()=>{modal(`<h3>Restaurar respaldo</h3><p class="tag">Reemplaza los datos actuales.</p>${N&&N.openFile?'<button class="btn" id="mFile" style="margin:8px 0">Elegir archivo</button><p class="tag">O pegá el texto del respaldo:</p>':'<p class="tag">Pegá el texto del respaldo.</p>'}<textarea id="resT" style="min-height:140px"></textarea><div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Restaurar</button></div>`);$('#mNo').onclick=closeModal;if($('#mFile'))$('#mFile').onclick=()=>N.openFile();$('#mYes').onclick=()=>askRestore($('#resT').value)};
- $('#wipe').onclick=()=>{modal(`<h3>¿Borrar todo el historial?</h3><p class="tag">Se eliminan ${log.length} entrenamientos guardados. Tu plan y tus rutinas quedan.${accOn()?' También se borra de tu cuenta.':''} No se puede deshacer.</p><div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Borrar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{log=[];LS.set('log',log);if(S.gm)S.gm.sp=0;saveSet();closeModal();renderSet();toast('Historial borrado')}};
+ if($('#reset'))$('#reset').onclick=()=>{modal(`<h3>¿Borrar tu plan?</h3><p class="tag">Se borran tus respuestas y la rutina ${S.mode==='custom'?'personalizada':'automática'}, y volvés a elegir desde el principio. Tu historial de entrenamientos y tus récords se mantienen.</p>${CR.length?`<label class="chk"><input type="checkbox" id="rstCR">Borrar también mis rutinas personalizadas (${CR.length})</label>`:''}<div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Borrar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#rstCR')&&$('#rstCR').checked){CR=[];saveCR()}Object.assign(S,{ok:false,mode:'auto',plan:null,src:'gen',place:'home',eq:['db1'],adj:true,wd:[1,2,3,4,5],len:'normal',goal:'musculo',exp:'beg',split:'auto',lv:0,wk:0,cday:{}});saveSet();closeModal();selS=0;show('vHome');openOnb();toast('Plan borrado')}};
+ if($('#bak'))$('#bak').onclick=()=>{const txt=JSON.stringify({v:1,log,CR,BW,S});if(N&&N.saveFile){N.saveFile('forja-respaldo-'+today()+'.json',txt);return}const done=()=>toast('Respaldo copiado: pegalo en una nota o mandatelo');try{navigator.clipboard.writeText(txt).then(done,()=>{modal(`<h3>Respaldo</h3><textarea style="min-height:160px">${esc(txt)}</textarea><div class="pbtns"><button class="btn" id="mOk">Listo</button></div>`);$('#mOk').onclick=closeModal})}catch(e){}};
+ if($('#res'))$('#res').onclick=()=>{modal(`<h3>Restaurar respaldo</h3><p class="tag">Reemplaza los datos actuales.</p>${N&&N.openFile?'<button class="btn" id="mFile" style="margin:8px 0">Elegir archivo</button><p class="tag">O pegá el texto del respaldo:</p>':'<p class="tag">Pegá el texto del respaldo.</p>'}<textarea id="resT" style="min-height:140px"></textarea><div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Restaurar</button></div>`);$('#mNo').onclick=closeModal;if($('#mFile'))$('#mFile').onclick=()=>N.openFile();$('#mYes').onclick=()=>askRestore($('#resT').value)};
+ if($('#wipe'))$('#wipe').onclick=()=>{modal(`<h3>¿Borrar todo el historial?</h3><p class="tag">Se eliminan ${log.length} entrenamientos guardados. Tu plan y tus rutinas quedan.${accOn()?' También se borra de tu cuenta.':''} No se puede deshacer.</p><div class="pbtns"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Borrar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{log=[];LS.set('log',log);if(S.gm)S.gm.sp=0;saveSet();closeModal();renderSet();toast('Historial borrado')}};
 }
 
 /* ---------- respaldo ---------- */
@@ -3818,7 +3840,7 @@ let mLock=false;
 function modal(h,lock){mLock=!!lock;$('#modalIn').innerHTML=h;$('#modalIn').onclick=null;$('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').onclick=e=>{if(e.target.id==='modal'&&!mLock)closeModal()};
-function show(v){view=v;['vHome','vLib','vProg','vPerf','vSet'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='vHome')renderHome();if(v==='vLib')renderLib();if(v==='vProg')renderProg();if(v==='vPerf')renderPerf();if(v==='vSet')renderSet();fitNav();scrollTo(0,0)}
+function show(v){view=v;['vHome','vLib','vProg','vPerf','vSet'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='vHome')renderHome();if(v==='vLib')renderLib();if(v==='vProg')renderProg();if(v==='vPerf')renderPerf();if(v==='vSet'){SP='';renderSet()}fitNav();scrollTo(0,0)}
 /* los nombres del menú entran siempre, aunque el teléfono use letra grande */
 function fitNav(){const n=$('#nav');n.style.removeProperty('--nf');const m=Math.min(1,...[...n.children].map(b=>{const g=document.createRange();g.selectNodeContents(b.lastChild);const w=g.getBoundingClientRect().width;return w?(b.clientWidth-4)/w:1}));if(m<1)n.style.setProperty('--nf',(12*m).toFixed(2)+'px')}
 addEventListener('resize',fitNav);fitNav();
@@ -3833,6 +3855,7 @@ window.appBack=function(){
  if($('#ed').classList.contains('open')){$('#ed').classList.remove('open');return true}
  if(W){askQuit();return true}
  if($('#onb').classList.contains('open')&&S.ok){$('#onb').classList.remove('open');return true}
+ if(view==='vSet'&&SP){ajIr('');return true}
  if(view!=='vHome'){show('vHome');return true}
  return false;
 };
