@@ -3393,7 +3393,7 @@ function renderHome(){
   </div>${P[0]?fig(P[0].id):''}
  </div>
  <div class="wrap" style="padding:12px 0 0"><button class="btn" id="go">Empezar entrenamiento</button>
- <div class="hoy"><button class="pill" id="qkB">Tengo poco tiempo</button><button class="pill" id="hzB">Me molesta algo</button>${gachaOn()?`<button class="pill" id="pzB">✦ ${pts(chis())}</button>`:""}</div>
+ <div class="hoy"><button class="pill" id="qkB">Tengo poco tiempo</button><button class="pill" id="hzB">Me molesta algo</button></div>
  ${hz?`<div class="box hzb"><b>Hoy cuidamos: ${hurtOn().map(h=>HURT[h].n.toLowerCase()).join(", ")}</b>${P.length?(sess.hch||sess.hout?`Cambié ${sess.hch} ${sess.hch===1?"ejercicio":"ejercicios"}${sess.hout?" y saqué "+sess.hout:""}.`:"Esta sesión no carga esa zona, así que queda igual.")+" Si algo duele, frená.":"Hoy todo lo de esta sesión carga esa zona: mejor descansá."}<div class="pbtns" style="margin-top:8px"><button class="btn sec sm" id="hzOk">Ya estoy bien</button></div></div>`:""}
  <label class="chk"><input type="checkbox" id="warm" ${S.warm?'checked':''}>Entrada en calor (${mins(wuOf(sess))} min)</label>
  <label class="chk"><input type="checkbox" id="cool" ${S.cool!==false?'checked':''}>Elongación al final (${mins(cdOf(sess))} min)</label>
@@ -3419,7 +3419,7 @@ $('#vHome').onclick=e=>{
  const sw=e.target.closest('[data-sw]');if(sw){openSwap(selS,+sw.dataset.sw);return}
  const it=e.target.closest('.item');if(it){openEx(it.dataset.ex);return}
  if(e.target.id==='go')startWorkout(todaySess(sessions()[selS]),selS);
- if(e.target.id==='qkB')openQuick();if(e.target.id==='hzB')openHurt();if(e.target.id==='hzOk'){S.hurt=[];saveSet();renderHome();toast('¡Qué bueno que estés mejor!')}if(e.target.id==='pzB')openPrz();
+ if(e.target.id==='qkB')openQuick();if(e.target.id==='hzB')openHurt();if(e.target.id==='hzOk'){S.hurt=[];saveSet();renderHome();toast('¡Qué bueno que estés mejor!')}
  if(e.target.id==='redo')openOnb();
  if(e.target.closest('#kira')){kiraTalk();return}
  const dn=e.target.closest('[data-dnew]');if(dn){openEd(null,+dn.dataset.dnew);return}
@@ -3787,7 +3787,7 @@ const SPG={
   +caja('Entrenamiento',fila('plan','Mi plan',`${lugS()} · ${S.wd.length} ${S.wd.length===1?'día':'días'} por semana`)+fila('nivel','Dificultad',S.lv?nv[0]+', fijo':'Sube sola · ahora '+nv[0].toLowerCase()))
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 7.6</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 7.7</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
