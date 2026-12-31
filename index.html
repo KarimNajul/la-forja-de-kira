@@ -516,6 +516,10 @@ nav button{flex-direction:row;min-height:44px;gap:6px}nav button svg{width:20px;
 #rov .on,#onb .opt.on{background-color:#16264d}
 header:has(>.adoff:not([hidden])){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}header:has(>.adoff:not([hidden]))>small{flex:1 0 100%;line-height:1.4}header>.adoff{margin-left:auto}header>.adoff .pill{background:rgba(0,0,0,.28);color:#fff;font-size:13px;white-space:nowrap}.adoff[hidden]{display:none}#dob{margin-top:12px}#dob:empty{display:none}
 .desa{margin-top:14px}.desa .dtop{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline}.desa p{margin-top:8px}.desa .mbar{margin-top:10px}.eleg .pz{font:inherit;color:inherit;width:100%;cursor:pointer!important;background:rgba(128,128,128,.16)}
+#dobB,.dobL{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 14px;border-radius:18px;background:var(--sf);border:1.5px solid #ffc84580;color:var(--ink);text-align:left;font:inherit}#dobB:active{background:var(--sf2)}.dobL{border-color:#3fbf7f}
+.dobI{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}.dobI svg{width:22px;height:22px;fill:#fff}.dobI .ln{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.dobL .dobI{background:#1f8a55}
+.dobT{flex:1;min-width:0}.dobT b{display:block;font-size:16px;line-height:1.3}.dobT small{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:2px}.dobP{flex:none;white-space:nowrap;font-weight:800;font-size:17px;color:#ffc845}body.lt .dobP{color:#8a5a00}body.lt #dobB{border-color:#b98a1a}
+#dobB:disabled .dobI{opacity:.5}@media(max-width:300px){.dobP{display:none}}
 </style>
 </head>
 <body>
@@ -3395,7 +3399,7 @@ const dobHoy=()=>gl().ad===today();
 function dobPone(o,l,guarda){
  DB=null;const h=$('#dob');if(!h||!adsHay()||!gachaOn()||dobHoy())return;
  const e0=earned();log.push(l);const ep=earned()-e0;log.pop();if(ep<=0)return;DB={o,ep,guarda,t:0};dobDraw()}
-function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="box key"><b>¡Puntos duplicados!</b>Al guardar sumás ${DB.ep*2} puntos ✦</div>`:`<button class="btn sec" id="dobB" ${x?'disabled':''}>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} puntos ✦`}</button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
+function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="dobL"><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i><span class="dobT"><b>¡Puntos duplicados!</b><small>Al guardar sumás ${DB.ep*2} puntos</small></span><span class="dobP" aria-hidden="true">${DB.ep*2}&nbsp;✦</span></div>`:`<button id="dobB" ${x?'disabled':''}><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="dobT"><b>Duplicá tus puntos</b><small>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} puntos`}</small></span><span class="dobP" aria-hidden="true">+${DB.ep}&nbsp;✦</span></button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
 /* si todavía está cargando, lo espera unos segundos; si se cierra la pantalla, no lo muestra */
 function dobVer(){
  const d=DB;if(!d||d.o.dob||d.t)return;let n=0;dobDraw('Buscando un anuncio…');
@@ -4298,7 +4302,7 @@ const SPG={
   +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.6</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.7</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
