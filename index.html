@@ -3146,8 +3146,9 @@ function okRun(){const r=S.run;if(!r)return;const D=x=>typeof x==='string'&&/^\d
  r.P=r.P.filter(s=>s&&s.id&&D(s.d)&&RN[s.k]&&(s.k!=='cc'||RST[s.st]));if(!r.P.length||c.dias.length<2)delete S.run}
 
 /* ---------- pestaña Correr ---------- */
-const enCorrer=()=>S.hm==='c';
-function tabsH(){const t=$('#hTab');t.innerHTML=[['f','Fuerza'],['c','Correr']].map(([k,n])=>`<button data-hm="${k}" class="${(enCorrer()?'c':'f')===k?'on':''}" aria-pressed="${(enCorrer()?'c':'f')===k}">${n}</button>`).join('')}
+/* sin Plus no existe la parte de correr: ni la pestaña ni la pantalla */
+const enCorrer=()=>plusOk()&&S.hm==='c';
+function tabsH(){const t=$('#hTab');t.style.display=plusOk()?'':'none';t.innerHTML=!plusOk()?'':[['f','Fuerza'],['c','Correr']].map(([k,n])=>`<button data-hm="${k}" class="${(enCorrer()?'c':'f')===k?'on':''}" aria-pressed="${(enCorrer()?'c':'f')===k}">${n}</button>`).join('')}
 const kmTxt=v=>kg(r1(v))+' km';
 function sesCard(s,D){
  const l=D[s.id],hoy=s.d===today(),r=ritS(s),f=s.k==='fuerza'?(fSess(s).L[0]||{}).id:RKF[s.k];
@@ -3169,7 +3170,7 @@ function renderRun(){
   v.innerHTML=`${fin?`<div class="box key" style="margin-top:14px"><b>${lf?'¡Terminaste la carrera! 🏁':'Plan terminado'}</b>${RDI[RC().d].n}${lf&&lf.dur?' en '+hms(lf.dur)+' · '+ppk(lf.dur/lf.run.km):''}. Esta semana solo trote suave o descanso: recuperarte también es entrenar.</div>`:''}
   <div class="hero rh"><div><span class="tag">Plus</span><h2>Prepará tu carrera</h2><span class="tag">5, 10, 21 o 42 km</span></div>${fig('run')}</div>
   <p class="tag rx">Decime cuándo es tu carrera y cuánto corrés hoy. Te armo el calendario día por día hasta la largada, con corridas, descansos y fuerza para corredores.</p>
-  ${!plusOk()&&S.run&&!fin?'<div class="box" style="margin-bottom:12px"><b>Tu plan está guardado</b>Vuelve tal como lo dejaste cuando actives el Plus.</div>':''}<button class="btn" id="rNew">${!plusOk()?'Ver el Plus':fin?'Preparar otra carrera':'Armar mi plan'}</button><div class="hoy"><button class="pill" id="rFree">Anotar una corrida</button></div>
+  <button class="btn" id="rNew">${fin?'Preparar otra carrera':'Armar mi plan'}</button><div class="hoy"><button class="pill" id="rFree">Anotar una corrida</button></div>
   ${R.length?`<p class="sect">Tus últimas corridas</p>${[...R].reverse().slice(0,5).map(histHtml).join('')}`:''}`;return}
  const c=RC(),t=today(),D=doneM(),X=runSes(t),fal=difD(t,c.f),ws=lunOf(t),K=kmSem(ws,D),nx=S.run.P.find(s=>s.d>t),si=cl(semI(t),1,semN()),un=X.filter(s=>!D[s.id]);
  $('#hLv').textContent=(c.nom||RDI[c.d].n)+(fal>1?' · faltan '+fal+' días':fal===1?' · ¡es mañana!':fal===0?' · ¡es hoy!':'');
@@ -4297,7 +4298,7 @@ const SPG={
   +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.5</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.6</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
