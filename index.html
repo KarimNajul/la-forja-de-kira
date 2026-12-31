@@ -2863,7 +2863,7 @@ const diasSer=()=>{const D={};log.forEach(l=>{D[l.date]=(D[l.date]||0)+Object.va
 function diasPts(){const D=diasSer(),K={};
  for(const d in D)if(D[d]>=3){const w=ymd(weekStart(new Date(d+'T12:00')));K[w]=(K[w]||0)+1}return K}
 const earned=()=>Object.values(diasPts()).reduce((a,n)=>a+Math.min(MAXS,n)*PTS,0),semPts=()=>Math.min(MAXS,diasPts()[ymd(weekStart(new Date()))]||0)*PTS;
-const ptsTot=()=>earned()+(gl().t||0)+(gl().a||0),chis=()=>Math.max(0,ptsTot()-gl().sp),pts=n=>mil(n)+(n===1?' punto':' puntos');
+const ptsTot=()=>earned()+(gl().t||0)+(gl().a||0),chis=()=>Math.max(0,ptsTot()-gl().sp),pts=n=>mil(n)+(n===1?' chispa':' chispas');
 const gachaOn=()=>kiraOn()&&ropaOk;
 const faltan=t=>Object.keys(RAR).filter(id=>RAR[id]===t&&!has(id));
 /* probabilidades de la próxima tirada: siempre sale algo nuevo, así que lo que ya completaste se reparte entre el resto */
@@ -2907,8 +2907,8 @@ function renderPrz(){
  <p class="sect">Probabilidad de la próxima tirada</p>
  <div class="gpr">${TIER.map((t,i)=>{const T=ids.filter(id=>RAR[id]===i),h=T.filter(has).length;return `<div><span class="tier t${i}">${t.n}</span><b>${h===T.length?'Completo':pct(P[i])}</b><span>${h} de ${T.length}</span></div>`}).join('')}</div>
  <p class="tag">Las normales son ${TIER.map(t=>t.n.toLowerCase()+' '+t.p+' %').join(', ')}. Cuando completás un grupo, su parte se reparte entre los demás.</p>
- <p class="sect">Cómo se ganan los puntos</p><p class="tag">${PTS} por cada rutina de 3 series o más. Cuenta una por día y hasta ${MAXS} por semana, así también descansás. No vencen y no se compran con plata.</p>
- <div class="mbar pfl"><i style="width:${semPts()/(MAXS*PTS)*100}%"></i></div><p class="tag">Esta semana: ${semPts()} de ${MAXS*PTS} puntos.</p>${adsHay()?'<p class="tag">Una vez por día, al terminar, podés mirar un anuncio y duplicar los puntos de ese entrenamiento. Es opcional.</p>':''}
+ <p class="sect">Cómo se ganan las chispas</p><p class="tag">${PTS} por cada rutina de 3 series o más. Cuenta una por día y hasta ${MAXS} por semana, así también descansás. No vencen y no se compran con plata.</p>
+ <div class="mbar pfl"><i style="width:${semPts()/(MAXS*PTS)*100}%"></i></div><p class="tag">Esta semana: ${semPts()} de ${MAXS*PTS} chispas.</p>${adsHay()?'<p class="tag">Una vez por día, al terminar, podés mirar un anuncio y duplicar las chispas de ese entrenamiento. Es opcional.</p>':''}
  ${[3,2,1,0].map(i=>`<p class="sect"><span class="tier t${i}">${TIER[i].n}</span></p><div class="pzg cat">${ids.filter(id=>RAR[id]===i).map(id=>`<div class="pz ${has(id)?'':'lock'}">${dibujo(id)}<b>${nomDe(id)}</b>${has(id)?'<span class="tag">Lo tenés</span>':''}</div>`).join('')}</div>`).join('')}`;el.scrollTop=sc;
 }
 function bindPrz(){$('#prz').onclick=e=>{const t=e.target,rt=t.closest('[data-rt]'),rp=t.closest('[data-rp]');
@@ -3362,7 +3362,7 @@ function formRun(s,sg,live,ed){
   if(!LS.set('log',log)){log=old;return er('No se pudo guardar: liberá espacio en el teléfono.')}
   const ca=s&&s.k==='carrera';if(ca)S.run.fin=d;saveSet();const ep=earned()-e0,ex=live?dobCobra(G,ep):0;cerrar();
   if(ca){ksayV('record');modal(`${kiraOn()?`<div class="kmod">${kiraSvg('cheer')}</div>`:''}<h2>¡Lo lograste!</h2><p style="margin-top:8px">${RDI[RC().d].n} en <b>${hms(dur)}</b> (${ppk(dur/k)}).${RC().t?dur<=RC().t?' ¡Cumpliste tu meta!':' Tu meta era '+hms(RC().t)+': ya tenés de dónde partir.':''} Ahora toca descansar.</p><div class="pbtns"><button class="btn" id="mOk">Gracias, Kira</button></div>`);$('#mOk').onclick=closeModal}
-  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+(ep+ex)+' puntos ✦':'')+desaMsg(dz))};
+  else toast((ed?'Corrida corregida':'Guardada: '+ppk(dur/k))+(gachaOn()&&ep>0?' · +'+(ep+ex)+' chispas ✦':'')+desaMsg(dz))};
 }
 /* totales para el perfil */
 function runPerf(){
@@ -3399,14 +3399,14 @@ const dobHoy=()=>gl().ad===today();
 function dobPone(o,l,guarda){
  DB=null;const h=$('#dob');if(!h||!adsHay()||!gachaOn()||dobHoy())return;
  const e0=earned();log.push(l);const ep=earned()-e0;log.pop();if(ep<=0)return;DB={o,ep,guarda,t:0};dobDraw()}
-function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="dobL"><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i><span class="dobT"><b>¡Puntos duplicados!</b><small>Al guardar sumás ${DB.ep*2} puntos</small></span><span class="dobP" aria-hidden="true">${DB.ep*2}&nbsp;✦</span></div>`:`<button id="dobB" ${x?'disabled':''}><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="dobT"><b>Duplicá tus puntos</b><small>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} puntos`}</small></span><span class="dobP" aria-hidden="true">+${DB.ep}&nbsp;✦</span></button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
+function dobDraw(x){const h=$('#dob');if(!h||!DB)return;h.innerHTML=DB.o.dob?`<div class="dobL"><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i><span class="dobT"><b>¡Chispas duplicadas!</b><small>Al guardar sumás ${DB.ep*2} chispas</small></span><span class="dobP" aria-hidden="true">${DB.ep*2}&nbsp;✦</span></div>`:`<button id="dobB" ${x?'disabled':''}><i class="dobI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="dobT"><b>Duplicá tus chispas</b><small>${x||`Mirá un anuncio: ${DB.ep} → ${DB.ep*2} chispas`}</small></span><span class="dobP" aria-hidden="true">+${DB.ep}&nbsp;✦</span></button>`;if($('#dobB'))$('#dobB').onclick=dobVer}
 /* si todavía está cargando, lo espera unos segundos; si se cierra la pantalla, no lo muestra */
 function dobVer(){
  const d=DB;if(!d||d.o.dob||d.t)return;let n=0;dobDraw('Buscando un anuncio…');
  const fin=t=>{d.t=0;if(DB===d)dobDraw();toast(t);adPre()};
  const va=()=>{d.t=0;if(DB!==d||(d.o!==W&&d.o!==G))return;if(document.hidden)return dobDraw();
-  adVer('premio',(ok,won)=>{if(won){d.o.dob=1;d.guarda();fin('¡Puntos duplicados!')}
-   else if(ok)fin('Hay que verlo completo para duplicar los puntos.');
+  adVer('premio',(ok,won)=>{if(won){d.o.dob=1;d.guarda();fin('¡Chispas duplicadas!')}
+   else if(ok)fin('Hay que verlo completo para duplicar las chispas.');
    else if(++n<20){if(n===1)adPre();d.t=setTimeout(va,500)}else fin('No hay anuncios en este momento. Probá en un rato.')})};
  va()}
 /* al guardar: devuelve los puntos extra */
@@ -3433,16 +3433,16 @@ const desaCob=m=>!!(gl().dm||{})[m];
 const desaPend=()=>desaOn()?[mesAnt(),mesHoy()].filter(m=>desaN(m)>=DMETA&&!desaCob(m)):[];
 const desaIds=()=>Object.keys(RAR).filter(id=>RAR[id]<3&&!has(id)).sort((a,b)=>RAR[b]-RAR[a]);
 function desaCard(){
- if(gachaOn()&&!plusOk())return `<div class="box desa"><div class="dtop"><b>Desafío del mes</b><span class="tag">Plus</span></div><p>Entrená ${DMETA} días en el mes y elegí entre ${DPTS} puntos o un premio común, raro o épico.</p><div class="pbtns"><button class="btn sec" data-de="plus">Ver el Plus</button></div></div>`;
+ if(gachaOn()&&!plusOk())return `<div class="box desa"><div class="dtop"><b>Desafío del mes</b><span class="tag">Plus</span></div><p>Entrená ${DMETA} días en el mes y elegí entre ${DPTS} chispas o un premio común, raro o épico.</p><div class="pbtns"><button class="btn sec" data-de="plus">Ver el Plus</button></div></div>`;
  if(!desaOn())return '';const P=desaPend(),m=P[0]||mesHoy(),n=desaN(m),f=DMETA-n,h=new Date(),q=new Date(h.getFullYear(),h.getMonth()+1,0).getDate()-h.getDate()+1-(diasSer()[today()]>=3?1:0);
  return `<div class="box desa${P.length?' key':''}"><div class="dtop"><b>Desafío de ${mesNom(m)}</b><span class="tag">Plus</span></div>
- ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} puntos ✦</button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
+ ${P.length?`<p>¡Cumplido! Entrenaste ${n} días. Elegí tu premio:</p><div class="pbtns"><button class="btn" data-de="premio" ${desaIds().length?'':'disabled'}>Elegir premio</button><button class="btn sec" data-de="puntos">${DPTS} chispas ✦</button></div>${desaIds().length?'':'<p class="tag">Ya tenés todos los premios que se pueden elegir.</p>'}`
  :desaCob(m)?`<p>Ya retiraste el premio de este mes. El próximo desafío empieza el 1.</p>`
- :`<div class="mbar pfl"><i style="width:${Math.min(100,n/DMETA*100)}%"></i></div><p>${n} de ${DMETA} días entrenados.${f<=q?'':' Este mes ya no alcanzan los días: el 1 empieza otro.'}</p><p class="tag">Si llegás, elegís entre ${DPTS} puntos o un premio común, raro o épico. Los legendarios solo salen en las tiradas.</p>`}</div>`}
+ :`<div class="mbar pfl"><i style="width:${Math.min(100,n/DMETA*100)}%"></i></div><p>${n} de ${DMETA} días entrenados.${f<=q?'':' Este mes ya no alcanzan los días: el 1 empieza otro.'}</p><p class="tag">Si llegás, elegís entre ${DPTS} chispas o un premio común, raro o épico. Los legendarios solo salen en las tiradas.</p>`}</div>`}
 /* marca el mes como retirado y entrega en el mismo guardado: nunca se cobra dos veces */
 function desaDar(m,f){if(!desaPend().includes(m))return false;const g=gm();g.dm={...(g.dm||{}),[m]:1};f(g);saveSet();return true}
-function desaPuntos(){const m=desaPend()[0];if(!m)return;modal(`<h2>¿Sumar ${DPTS} puntos?</h2><p class="tag">Alcanza para ${DPTS/TIRADA} tiradas. Es en lugar del premio a elección de ${mesNom(m)}.</p><div class="pbtns"><button class="btn sec" id="mNo">Volver</button><button class="btn" id="mYes">Sumar</button></div>`);
- $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();if(desaDar(m,g=>{g.a=(g.a||0)+DPTS}))toast('+'+DPTS+' puntos ✦');renderPrz()}}
+function desaPuntos(){const m=desaPend()[0];if(!m)return;modal(`<h2>¿Sumar ${DPTS} chispas?</h2><p class="tag">Alcanza para ${DPTS/TIRADA} tiradas. Es en lugar del premio a elección de ${mesNom(m)}.</p><div class="pbtns"><button class="btn sec" id="mNo">Volver</button><button class="btn" id="mYes">Sumar</button></div>`);
+ $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();if(desaDar(m,g=>{g.a=(g.a||0)+DPTS}))toast('+'+DPTS+' chispas ✦');renderPrz()}}
 function desaElegir(sc){
  const m=desaPend()[0],L=desaIds();if(!m||!L.length)return;
  modal(`<h2>Elegí tu premio</h2>${[2,1,0].map(t=>{const T=L.filter(id=>RAR[id]===t);return T.length?`<p class="sect"><span class="tier t${t}">${TIER[t].n}</span></p><div class="pzg cat eleg">${T.map(id=>`<button class="pz" data-dp="${id}">${dibujo(id)}<b>${nomDe(id)}</b></button>`).join('')}</div>`:''}).join('')}<div class="pbtns"><button class="btn sec" id="mNo">Volver</button></div>`);
@@ -4239,7 +4239,7 @@ function finish(){
   if(W.si!=null)selS=nextIdx();
   const ep=earned()-e0,ex=dobCobra(w,ep);closePlayer();
   const tip=feel===1?(canUp?'Anotado: la próxima te subo el peso.':'Anotado: la próxima te pido más repeticiones.'):feel===4?'Anotado: la próxima no te subo la exigencia.':'Guardado. ¡Buen trabajo!';
-  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+(ep+ex)+' puntos ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de puntos de esta semana.':' Los puntos de este día ya los tenías.'):'')+desaMsg(dz));
+  if(nF()%perCycle()===0)cycleDone();else toast(tip+(!gachaOn()?'':ep>0?' +'+(ep+ex)+' chispas ✦':nS>=3?(semPts()>=MAXS*PTS?' Ya sumaste el máximo de chispas de esta semana.':' Las chispas de este día ya las tenías.'):'')+desaMsg(dz));
  };
  });
 }
@@ -4302,7 +4302,7 @@ const SPG={
   +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.7</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 8.8</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
