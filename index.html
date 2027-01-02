@@ -1869,7 +1869,7 @@ function kaiVid(f){const now=performance.now();let v=KAIV.get(f);if(v){v.t=now;r
  v={fr:[],ok:false,t:now,w:null};KAIV.set(f,v);
  for(const[k,o]of KAIV)if(KAIV.size>2&&o!==v&&now-o.t>600){o.off=true;if(o.w)o.w.terminate();KAIV.delete(k)}
  if(typeof VideoDecoder==='undefined'||typeof OffscreenCanvas==='undefined'){v.err='sin decodificador';return v}
- const pk=kPuesto();Promise.all([fetch('kira/ex/'+f+'.ivf').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}),viste(pk)?bajar('kira/ropa/'+f+'.bin','arrayBuffer').then(async bin=>({bin,k:pk,acc:await accs(pk,new Uint8Array(bin)[1],f)})).catch(()=>null):null]).then(([b,m])=>{if(v.off)return;
+ const pk=kPuesto();Promise.all([fetch('kira/ex/'+f+'.ivf').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}),viste(pk)?bajar('kira/ropa/'+f+'.bin','arrayBuffer').then(async bin=>({bin,k:pk,acc:await accs(pk,new Uint8Array(bin)[1]&3,f)})).catch(()=>null):null]).then(([b,m])=>{if(v.off)return;
   kaiWU=kaiWU||URL.createObjectURL(new Blob([KAIW()],{type:'text/javascript'}));const w=v.w=new Worker(kaiWU);
   w.onmessage=e=>{const d=e.data;if(d.b){const px=new Uint8ClampedArray(d.b);v.fr[d.i]=new ImageData(px,d.s,d.s)}else{if(d.err)v.err=d.err;else if(d.fin===d.n)v.ok=true;w.terminate();v.w=null}};
   w.onerror=e=>{v.err=String(e.message)};w.postMessage({b,m},[b])}).catch(e=>{v.err=String(e)});return v}
@@ -1964,7 +1964,7 @@ function decorar(px,Z,W,H,K,C,vista){
  let n=0,x=0,y=0,a=0,c=0,e=0;const mu=[];for(let i=0;i<Z.length;i++){const l=Z[i];if(l===5||l===11||l===12){n++;x+=i%W;y+=i/W|0;if(l===11){a++;c+=i%W;e+=i/W|0}}else if(l===3)mu.push(i)}
  const cw=Math.hypot(K[1][0]-K[0][0],K[1][1]-K[0][1])||1,m=[(K[0][0]+K[1][0])/2,(K[0][1]+K[1][1])/2];if(n<30){x=m[0];y=m[1]-1;n=1}else{x/=n;y/=n}
  const L=Math.hypot(x-m[0],y-m[1])||1,d=[(x-m[0])/L,(y-m[1])/L],s=(K[1][0]-K[0][0])*-d[1]+(K[1][1]-K[0][1])*d[0]>0?1:-1,N=[-d[1]*s,d[0]*s];let v=0;for(let i=0;i<Z.length;i++){const l=Z[i];if(l===5||l===11||l===12){const t=(i%W-x)*N[0]+((i/W|0)-y)*N[1];v+=t*t}}
- const sd=Math.sqrt(v/n)||1,R=Math.min(cw,Math.hypot(K[9][0]-K[8][0],K[9][1]-K[8][1])*(vista?.92:.82))*(vista?1:1.25),lx=a>8?c/a:x+(vista?0:N[0]*sd*.5),ly=a>8?e/a:y,fx=vista?1:.62;
+ const sd=Math.sqrt(v/n)||1,R=Math.min(cw,Math.hypot(K[9][0]-K[8][0],K[9][1]-K[8][1])*(vista?.92:.82))*(vista?1:1.25),lo=Z.logo,lx=lo?x+lo[0]:a>8?c/a:x+(vista?0:N[0]*sd*.5),ly=lo?y+lo[1]:a>8?e/a:y,fx=vista?1:.62;
  /* muñequeras: hasta dos grupos */
  const mc=[];if(mu.length){let far=mu[0],bd=0;for(const i of mu){const t=Math.hypot(i%W-mu[0]%W,(i/W|0)-(mu[0]/W|0));if(t>bd){bd=t;far=i}}const g=[[0,0,0],[0,0,0]],A=[mu[0]%W,mu[0]/W|0],B=[far%W,far/W|0];for(const i of mu){const X=i%W,Y=i/W|0,o=bd>cw*.7&&Math.hypot(X-B[0],Y-B[1])<Math.hypot(X-A[0],Y-A[1])?1:0;g[o][0]+=X;g[o][1]+=Y;g[o][2]++}for(const o of g)if(o[2])mc.push([o[0]/o[2],o[1]/o[2]])}
  const G=[[K[2],K[3]],[K[4],K[5]]].map(([h,k])=>{const T=Math.hypot(k[0]-h[0],k[1]-h[1])||1;return {h,k,T,d:[(k[0]-h[0])/T,(k[1]-h[1])/T]}}),LT=Math.max(G[0].T,G[1].T,cw*1.1),q={vista},sg=Z.seg,eg=sg?W/sg.w:1,bs={5:C.top,11:C.logo,12:C.ribete,6:C.panza,7:C.short,8:C.pier,2:C.braz},mx=o=>Math.max(o[0],o[1],o[2]);
@@ -1972,7 +1972,7 @@ function decorar(px,Z,W,H,K,C,vista){
  if(C.sinlogo&&a>4){let x0=W,x1=0,y0=H,y1=0;for(let i=0;i<Z.length;i++)if(Z[i]===11){const X=i%W,Y=i/W|0;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
   for(let Y=Math.max(0,y0-2);Y<=Math.min(H-1,y1+2);Y++)for(let X=Math.max(0,x0-2);X<=Math.min(W-1,x1+2);X++){const i=Y*W+X;if(Z[i]===11||Z[i]===5)for(let j=0;j<3;j++)px[i*4+j]=C.top[j]*.97}}
  for(let i=0;i<Z.length;i++){const l=Z[i];if(!(l===5||l===6||l===7||l===8||l===2||l===11||l===12))continue;const p=i*4;if(px[p+3]<8)continue;const X=i%W,Y=i/W|0;q.l=l;
-  let dt=0,lt=0;if(sg&&(l===8||l===2)){/* entre celdas se interpola */const fx=(X+.5)/eg-.5,fy=(Y+.5)/eg-.5,cx=Math.floor(fx),cy=Math.floor(fy),j=Math.min(sg.h-1,Y/eg|0)*sg.w+Math.min(sg.w-1,X/eg|0);let su=0,pe=0,lj=sg.lar[j];if(sg.D[j]>9e3)dt=1e4;else{for(let q=0;q<4;q++){const a=cx+(q&1),b=cy+(q>>1);if(a<0||b<0||a>=sg.w||b>=sg.h)continue;const k=b*sg.w+a,v=sg.D[k];if(!v||v>9e3||lj&&sg.lar[k]!==lj)continue;const w=(q&1?fx-cx:1-fx+cx)*(q>>1?fy-cy:1-fy+cy)+1e-3;su+=v*w;pe+=w;lt=sg.lar[k]*eg}if(pe)dt=su/pe*eg}}
+  let dt=0,lt=0;if(sg&&(l===8||l===2)){/* entre celdas se interpola */const fx=(X+.5)/eg-.5,fy=(Y+.5)/eg-.5,cx=Math.floor(fx),cy=Math.floor(fy),j=Math.min(sg.h-1,Y/eg|0)*sg.w+Math.min(sg.w-1,X/eg|0);let su=0,pe=0,lj=sg.id[j];if(sg.D[j]>9e3)dt=1e4;else{for(let q=0;q<4;q++){const a=cx+(q&1),b=cy+(q>>1);if(a<0||b<0||a>=sg.w||b>=sg.h)continue;const k=b*sg.w+a,v=sg.D[k];if(!v||v>9e3||lj&&sg.id[k]!==lj)continue;const w=(q&1?fx-cx:1-fx+cx)*(q>>1?fy-cy:1-fy+cy)+1e-3;su+=v*w;pe+=w;lt=sg.lar[k]*eg}if(pe)dt=su/pe*eg}}
   if(l===8){let bs=1e9;for(const g of G){const t=((X-g.h[0])*g.d[0]+(Y-g.h[1])*g.d[1])/g.T,o=Math.abs((X-g.h[0])*g.d[1]-(Y-g.h[1])*g.d[0]),k=Math.hypot(X-g.k[0],Y-g.k[1]),D=t<=1&&t>=0?o:t>1?k*.6:Math.hypot(X-g.h[0],Y-g.h[1]);if(D<bs&&!(t<=1&&o>g.T*.6&&k<g.T)){bs=D;q.s=sg?Math.min(.99,Math.max(0,t)):t<=1&&o<Math.max(g.T*(vista?.45:.34),cw*(vista?.42:.34))?Math.max(0,t):1+k/LT}}if(bs>1e8)q.s=sg?.3:1;if(dt){/* pantorrilla: 1 en la rodilla, 1.8 en la zapatilla */const lg=Math.min(LT,Math.max(LT*.6,lt));q.s=dt<9e3?1.8-.8*Math.min(.99,dt/lg):1.2}q.r=sg?Math.abs(q.s-1):Math.min(...G.map(g=>Math.hypot(X-g.k[0],Y-g.k[1])))/LT}
   else if(l===2){q.a=9;if(sg)q.a=dt?dt<9e3?dt/R+.12:.6:9;else for(const g of mc)q.a=Math.min(q.a,Math.hypot(X-g[0],Y-g[1])/R)}
   else{const ax=X-x,ay=Y-y;q.u=(ax*N[0]+ay*N[1])/sd;q.w=((X-m[0])*d[0]+(Y-m[1])*d[1])/R;q.X0=((X-m[0])*N[0]+(Y-m[1])*N[1])/R/fx;q.X=((X-lx)*N[0]+(Y-ly)*N[1])/R/fx;q.Y=((X-lx)*d[0]+(Y-ly)*d[1])/R}
@@ -1991,7 +1991,14 @@ const ss=(a,b,x)=>{x=(x-a)/(b-a);return x<=0?0:x>=1?1:x*x*(3-2*x)};
 /* clases que puede tener cada etiqueta: 1 piel 2 azul 4 blanco 8 oscuro */
 const OK=[15,15,9,10,15,14,9,10,9,14,15,6,8,9,9];
 /* ---- lector del archivo ---- */
-function abrir(buf){const u=new Uint8Array(buf),dv=new DataView(buf),n=u[0],vista=u[1],w=u[2]|u[3]<<8,h=u[4]|u[5]<<8,P=[];let p=6;
+/* lugar del dibujo del pecho en cada cuadro, sin saltitos: [dx,dy] desde el centro de la musculosa, en puntos de la etiqueta */
+function logos(F){const n=F.n,O=[];for(let f=0;f<n;f++){const m=F.L[f];let k=0,x=0,y=0,a=0,c=0,e=0;for(let i=0;i<m.length;i++){const l=m[i];if(l===5||l===11||l===12){const X=i%F.w,Y=i/F.w|0;k++;x+=X;y+=Y;if(l===11){a++;c+=X;e+=Y}}}O.push(a>3&&k>8?[c/a-x/k,e/a-y/k,a]:null)}
+ const mx=Math.max(0,...O.map(o=>o?o[2]:0));O.forEach((o,f)=>{if(o&&o[2]<mx*.55)O[f]=null});/* a medio tapar no sirve para ubicarlo */
+ if(n<8||!O.some(Boolean))return O.map(()=>null);
+ const med=(f,j)=>{const v=[];for(let d=-3;d<=3;d++){const o=O[f+d];if(o)v.push(o[j])}v.sort((a,b)=>a-b);return v.length>2?v[v.length>>1]:NaN},M=O.map((_,f)=>[med(f,0),med(f,1)]);
+ const hay=M.map((o,f)=>isNaN(o[0])?-1:f).filter(f=>f>=0);if(!hay.length)return O.map(()=>null);M.forEach((o,f)=>{if(isNaN(o[0])){const c=hay.reduce((a,b)=>Math.abs(b-f)<Math.abs(a-f)?b:a);M[f]=M[c].slice()}});
+ return M.map((o,f)=>{if(isNaN(o[0]))return null;let x=0,y=0,k=0;for(let d=-2;d<=2;d++){const q=M[f+d];if(q&&!isNaN(q[0])){const w=3-Math.abs(d);x+=q[0]*w;y+=q[1]*w;k+=w}}return [x/k,y/k]})}
+function abrir(buf){const u=new Uint8Array(buf),dv=new DataView(buf),n=u[0],vista=u[1]&3,fal=u[1]&4?0:u[1]&3,w=u[2]|u[3]<<8,h=u[4]|u[5]<<8,P=[];let p=6;
  const c=new Int16Array(22);for(let f=0;f<n;f++){for(let i=0;i<22;i++){if(f===0){c[i]=dv.getInt16(p,true);p+=2}else{let d=dv.getInt8(p++);if(d===-128){c[i]=dv.getInt16(p,true);p+=2}else c[i]+=d}}P.push(Float32Array.from(c,x=>x/4))}
  const L=[];let rg=0xffffffff,co=0;for(let i=0;i<4;i++)co=(co<<8|u[p++])>>>0;const pr=new Uint16Array(128*8).fill(2048),raw=new Uint16Array(16).fill(2048);
  const bit=(t,i)=>{const b=(rg>>>12)*t[i];let r;if(co<b){rg=b;t[i]+=4096-t[i]>>4;r=0}else{rg-=b;co=co-b>>>0;t[i]-=t[i]>>4;r=1}while(rg<0x1000000){rg=rg<<8>>>0;co=(co<<8|(u[p++]||0))>>>0}return r};
@@ -2001,37 +2008,58 @@ function abrir(buf){const u=new Uint8Array(buf),dv=new DataView(buf),n=u[0],vist
    for(let q=0;q<6;q++){const c=C[q];let dup=false;for(let z=0;z<q;z++)if(C[z]===c){dup=true;break}if(dup)continue;if(!bit(pr,k*8+q)){v=c;break}}
    if(v<0){j=1;for(let q=0;q<4;q++)j=j<<1|bit(raw,j);v=j&15}A[i]=v}
   L.push(A);Q=A}
- return {n,vista,w,h,L,P}}
+ return {fal,n,vista,w,h,L,P}}
 /* ---- pinta un cuadro: px RGBA de W×H; m etiquetas de w×h; k puntos en la escala de m*2 ---- */
-function zona(px,W,H,m,w,h){/* etiqueta por pixel; en los bordes manda el color */
- const Z=new Uint8Array(W*H),e=w/W,n8=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
- for(let y=0,i=0;y<H;y++){const my=Math.min(h-1,(y+.5)*e|0);for(let x=0;x<W;x++,i++){const p=i*4;if(px[p+3]<8)continue;const mx=Math.min(w-1,(x+.5)*e|0);let l=m[my*w+mx];const r=px[p],g=px[p+1],b=px[p+2],V=r>g?(r>b?r:b):g>b?g:b;
-  if(l===1||l===4||l===10||!l){const a=mx?m[my*w+mx-1]:l,b=mx<w-1?m[my*w+mx+1]:l,c=my?m[my*w-w+mx]:l,d=my<h-1?m[my*w+w+mx]:l;if(a===l&&b===l&&c===l&&d===l&&l){Z[i]=l;continue}}const cl=V<92?8:b-r>.27*V?2:r-b>14&&r>125?1:V>140?4:15;let f=0;if(cl===8&&(l===5||l===1||l===2||l===13)){for(let q=0;q<8;q++){const a=mx+n8[q][0],c=my+n8[q][1];if(a>=0&&c>=0&&a<w&&c<h&&m[c*w+a]===12){f=12;break}}if(f){Z[i]=12;continue}}
-  if(l&&OK[l]&cl){Z[i]=l;continue}
-  for(let d=1;d<3&&!f;d++)for(let q=0;q<8;q++){const a=mx+n8[q][0]*d,c=my+n8[q][1]*d;if(a<0||c<0||a>=w||c>=h)continue;const t=m[c*w+a];if(t&&OK[t]&cl){f=t;break}}
-  Z[i]=f||l}}
+const EX=new Float32Array(1600);for(let i=0;i<1600;i++)EX[i]=Math.exp(-i/100);
+function zona(px,W,H,m,w,h){/* etiqueta por pixel: adentro de una zona es directa; en el borde votan las celdas vecinas, por cercanía y por parecido de color, así el corte sigue el dibujo y no los cuadraditos del mapa */
+ const Z=new Uint8Array(W*H),e=w/W,V=new Float32Array(16),XC=new Int32Array(w),YC=new Int32Array(h);for(let i=0;i<w;i++)XC[i]=Math.min(W-1,(i+.75)/e|0);for(let i=0;i<h;i++)YC[i]=Math.min(H-1,(i+.75)/e|0);
+ const IG=new Uint8Array(w*h);for(let c=0;c<h;c++)for(let a=0;a<w;a++){const q=c*w+a,l=m[q],u=c?w:0,d=c<h-1?w:0,i=a?1:0,o=a<w-1?1:0;IG[q]=m[q-i]===l&&m[q+o]===l&&m[q-u]===l&&m[q+d]===l&&m[q-u-i]===l&&m[q-u+o]===l&&m[q+d-i]===l&&m[q+d+o]===l?1:0}
+ const clase=(r,g,b)=>{const V=r>g?(r>b?r:b):g>b?g:b;return V<92?8:b-r>.27*V?2:r-b>14&&r>125?1:V>140?4:15};
+ for(let y=0,i=0;y<H;y++){const fy=(y+.5)*e,my=Math.min(h-1,fy|0);for(let x=0;x<W;x++,i++){const p=i*4;if(px[p+3]<8)continue;const fx=(x+.5)*e,mx=Math.min(w-1,fx|0),l=m[my*w+mx];
+  const r=px[p],g=px[p+1],b=px[p+2];if(l&&IG[my*w+mx]){const cl=clase(r,g,b);if(l===1||l===4||l===10||OK[l]&cl){Z[i]=l;continue}}
+  const cl=clase(r,g,b);V.fill(0);let rb=0,n=0;
+  for(let R=1;R<3&&!n;R++)for(let c=Math.max(0,my-R);c<=Math.min(h-1,my+R);c++)for(let a=Math.max(0,mx-R);a<=Math.min(w-1,mx+R);a++){const t=m[c*w+a];if(!t)continue;n++;if(t===12)rb=1;const q=(YC[c]*W+XC[a])*4,dx=a+.5-fx,dy=c+.5-fy,dr=px[q]-r,dg=px[q+1]-g,db=px[q+2]-b,D=px[q+3]<8?3000:dr*dr+dg*dg+db*db;V[t]+=EX[Math.min(1599,(dx*dx+dy*dy)*90+D*.08|0)]*(OK[t]&cl?1:.02)+1e-9}
+  if(!n)continue;if(rb&&cl===8&&(l===5||l===1||l===2||l===13)){Z[i]=12;continue}
+  let f=0;for(let t=1;t<16;t++)if(V[t]>V[f])f=t;Z[i]=f||l}}
  /* antebrazo y pantorrilla pintan igual que brazo y pierna; aparte queda a qué altura están, para vendas y medias */
  let hay=0;for(let i=0;i<Z.length;i++)if(Z[i]>12){hay=1;Z[i]=Z[i]===13?2:8}
- Z.seg=hay?tramo(m,w,h):null;return Z}
+ Z.seg=null;Z.hay=hay;return Z}
 /* distancia (en píxeles del mapa) desde la muñequera por el antebrazo y desde la zapatilla por la pantorrilla; 0 = no es ese tramo, 1e4 = no se ve de dónde sale */
-function tramo(m,w,h){const D=new Float32Array(w*h),lar=new Float32Array(w*h),id=new Int32Array(w*h);let n=0;
+/* la pantorrilla puede rozar la zapatilla de la otra pierna: solo cuenta el contacto que queda lejos del muslo */
+/* qué zapatilla es cada una y cuántas pantorrillas la tocan */
+function zapas(m,w){const gr=l=>{const I=new Int32Array(m.length),A=[0];let n=0;for(let s=0;s<m.length;s++){if(m[s]!==l||I[s])continue;I[s]=++n;const c=[s];for(let q=0;q<c.length;q++){const k=c[q];for(let u=0;u<4;u++){const j=u<2?k-1+u*2:k+(u*2-5)*w;if(m[j]===l&&!I[j]){I[j]=n;c.push(j)}}}A[n]=c.length}return [I,A]},[Z]=gr(9),[C,ar]=gr(14),T=new Map();
+ for(let i=0;i<m.length;i++)if(C[i])for(let u=0;u<4;u++){const k=Z[u<2?i-1+u*2:i+(u*2-5)*w];if(k){if(!T.has(k))T.set(k,new Map());const t=T.get(k);t.set(C[i],(t.get(C[i])||0)+1)}}
+ return {Z,nc:ar.filter(v=>v>12).length,de:k=>T.has(k)?[...T.get(k).values()].filter(v=>v>3).length:0}}
+function punta(c,a,id,n,m,w,ZP){const E=new Map(),S=new Set(a),G=[];let f=[];for(const i of c){for(const j of[i-1,i+1,i-w,i+w])if(m[j]===8){f.push(i);break}}if(f.length<3)return a;
+ for(const i of f)E.set(i,0);while(f.length){const g=[];for(const i of f){const d=E.get(i)+1;for(const j of[i-1,i+1,i-w,i+w])if(id[j]===n&&!E.has(j)){E.set(j,d);g.push(j)}}f=g}
+ for(const s of a){if(!S.has(s))continue;S.delete(s);const g=[s];for(let q=0;q<g.length;q++)for(let dy=-2;dy<3;dy++)for(let dx=-2;dx<3;dx++){const j=g[q]+dy*w+dx;if(S.has(j)){S.delete(j);g.push(j)}}let t=0,k=0;for(const i of g)if(E.has(i)){t+=E.get(i);k++}let aj=false;for(const i of g)for(const j of[i-1,i+1,i-w,i+w])if(ZP.Z[j]&&ZP.de(ZP.Z[j])>1)aj=true;G.push({g,aj,d:k?t/k:1e3})}
+ if(G.length<2)return a;const mx=Math.max(...G.filter(q=>q.g.length>2).map(q=>q.d),0),r=G.filter(q=>q.d>=mx*(q.aj?.8:ZP.nc>1?.72:.6)).flatMap(q=>q.g);return r.length>2?r:a}
+function tramo(m,w,h){const D=new Float32Array(w*h),lar=new Float32Array(w*h),id=new Int32Array(w*h);let n=0;const sinP=[];let lp=0,ZP=null;const W9=[0,-1,1,-w,w,-w-1,-w+1,w-1,w+1];
  for(const[t,o,o2]of[[13,3,4],[14,9,9]]){
   for(let s=0;s<m.length;s++){if(m[s]!==t||id[s])continue;n++;const c=[s];id[s]=n;let a=[],b=[];
    for(let q=0;q<c.length;q++){const i=c[q],x=i%w;let t1=0,t2=0;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w]){if(j<0||j>=m.length)continue;const l=m[j];if(l===t){if(!id[j]){id[j]=n;c.push(j)}}else if(l===o)t1=1;else if(l===o2)t2=1}if(t1)a.push(i);else if(t2)b.push(i)}
-   if(a.length<3)a=b.length>2?b:[];if(!a.length){for(const i of c)D[i]=1e4;continue}
+   if(a.length<3)a=b.length>2?b:[];if(t===14&&a.length>5)a=punta(c,a,id,n,m,w,ZP=ZP||zapas(m,w));if(!a.length){for(const i of c)D[i]=1e4;if(t===14&&c.length>40)sinP.push([n,c]);continue}
    /* dos vueltas de colas: pasos rectos 1, diagonales 1.41 */
    for(const i of a)D[i]=.5;let f=a,mx=0;while(f.length){const g=[];for(const i of f){const x=i%w,d=D[i];for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy||x+dx<0||x+dx>=w)continue;const j=i+dy*w+dx;if(j<0||j>=m.length||id[j]!==n)continue;const e=d+(dx&&dy?1.414:1);if(!D[j]||e<D[j]-1e-3){D[j]=e;g.push(j)}}}f=g}
-   for(const i of c){if(!D[i])D[i]=1e4;else if(D[i]<1e4&&D[i]>mx)mx=D[i]}for(const i of c)lar[i]=mx;
+   for(const i of c){if(!D[i])D[i]=1e4;else if(D[i]<1e4&&D[i]>mx)mx=D[i]}for(const i of c)lar[i]=mx;if(t===14)lp=Math.max(lp,mx);
    /* suaviza, para que el borde de la media no salga escalonado */
-   for(let k=0;k<3;k++){const v=c.map(i=>{if(D[i]>9e3)return D[i];let a=0,b=0;for(const j of[i,i-1,i+1,i-w,i+w,i-w-1,i-w+1,i+w-1,i+w+1])if(id[j]===n&&D[j]<9e3){a+=D[j];b++}return a/b});c.forEach((i,q)=>D[i]=v[q])}}}
- return {D,lar,w,h}}
+   for(let k=0;k<3;k++){const N=c.length,v=new Float64Array(N);for(let q=0;q<N;q++){const i=c[q];if(D[i]>9e3){v[q]=D[i];continue}let a=0,b=0;for(let u=0;u<9;u++){const j=i+W9[u];if(id[j]===n&&D[j]<9e3){a+=D[j];b++}}v[q]=a/b}for(let q=0;q<N;q++)D[c[q]]=v[q]}}}
+ /* pantorrilla con la zapatilla tapada: se mide desde la rodilla, con el largo de la otra */
+ for(const[n,c]of sinP){const E=new Map();let f=c.filter(i=>m[i-1]===8||m[i+1]===8||m[i-w]===8||m[i+w]===8);if(f.length<3)continue;for(const i of f)E.set(i,0);let mx=0;while(f.length){const g=[];for(const i of f)for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const j=i+dy*w+dx,e=E.get(i)+(dx&&dy?1.414:1);if(id[j]===n&&(!E.has(j)||e<E.get(j)-1e-3)){E.set(j,e);if(e>mx)mx=e;g.push(j)}}f=g}
+  const L=Math.max(lp,mx*1.05);for(const i of c)if(E.has(i)){D[i]=Math.max(.5,L-E.get(i));lar[i]=L}}
+ return {D,lar,id,w,h}}
+/* medias y vendas: cada punto toma el valor del medio entre este cuadro y los dos de cada lado, así un cuadro suelto no parpadea */
+function tramos(F,f,ps){/* ps: en las miniaturas se dibuja un cuadro de cada dos, y solo se miran esos */const C=F.tr=F.tr||new Map(),de=i=>{let t=C.get(i);if(!t){t=tramo(F.L[i],F.w,F.h);if(C.size>7)C.delete(C.keys().next().value);C.set(i,t)}return t},T=de(f);if(F.n<8)return T;
+ const V=[];for(let d=-2;d<=2;d+=ps)if(d&&f+d>=0&&f+d<F.n)V.push([de(f+d),F.L[f+d]]);const m=F.L[f],D=T.D.slice(),lar=T.lar.slice(),A=new Float64Array(5),B=new Float64Array(5);
+ for(let i=0;i<m.length;i++){const d0=T.D[i];if(!d0)continue;A[0]=d0;B[0]=T.lar[i];let n=1;for(let e=0;e<V.length;e++){const v=V[e][0],x=v.D[i];if(!x||V[e][1][i]!==m[i])continue;let p=n++;while(p&&A[p-1]>x){A[p]=A[p-1];B[p]=B[p-1];p--}A[p]=x;B[p]=v.lar[i]}if(n<3)continue;let z=n>>1;if(n%2===0&&Math.abs(A[z-1]-d0)<Math.abs(A[z]-d0))z--;D[i]=A[z];lar[i]=B[z]}
+ return {D,lar,id:T.id,w:F.w,h:F.h}}
 /* pelo: se tiñe por su tono oscuro azulado; piel, ojos, corona y gomita no entran. Queda con alfa 254 para que el color de la ropa no lo vuelva a teñir */
 function pelo(px,Z,W,H,K,R0,vista){let R=R0;
  const [o,a,s]=BASE[vista],[P,Q,S]=[K[8],K[9],K[10]],q1=[Q[0]-P[0],Q[1]-P[1]],q2=[S[0]-P[0],S[1]-P[1]],D=q1[0]*q2[1]-q1[1]*q2[0]||1,g=GOM[vista],e1=[a[0]-o[0],a[1]-o[1]],e2=[s[0]-o[0],s[1]-o[1]],O=new Uint8Array(Z.length);for(let i=0,p=0;i<O.length;i++,p+=4)O[i]=Math.max(px[p],px[p+1],px[p+2]);
  for(let i=0,n=Z.length;i<n;i++){const p=i*4,al=px[p+3];if(al===254)px[p+3]=255;if(al<8)continue;const l=Z[i];if(l!==1&&l)continue;const r=px[p],gg=px[p+1],b=px[p+2],V=r>gg?(r>b?r:b):gg>b?gg:b;
   const x=i%W+.5-P[0],y=(i/W|0)+.5-P[1],u=(x*q2[1]-y*q2[0])/D,v=(q1[0]*y-q1[1]*x)/D,bx=o[0]+e1[0]*u+e2[0]*v,by=o[1]+e1[1]*u+e2[1]*v,c=CAR[vista],cara=bx>c[0]&&bx<c[1]&&by>c[2]&&by<c[3],cer=al<250||Math.hypot(bx-c[4],by-c[5])<c[6];
   /* lejos de la cabeza lo negro sin azul puede ser un aparato; cerca es pelo */
-  let t=V<80?(cer?ss(-12,-1,b-r):ss(.1,.28,(b-r)/(V||1))):ss(-6,5,b-r);t*=b>=r-2&&V<115?1-ss(42,62,r-gg):1-ss(18,36,r-gg);if(V<45&&cer&&r-gg<18)t=Math.max(t,1-ss(12,24,r-b));if(cara)t*=ss(17,29,V);if(t<.03)continue;
+  let t=V<80?(cer||l===1?ss(-12,-1,b-r):ss(.1,.28,(b-r)/(V||1))):ss(-6,5,b-r);t*=b>=r-2&&V<115?1-ss(42,62,r-gg):1-ss(18,36,r-gg);if(V<45&&cer&&r-gg<18)t=Math.max(t,1-ss(12,24,r-b));if(cara)t*=ss(17,29,V);if(t<.03)continue;
   if(V>84){const X=(bx-g[0])/g[2],Y=(by-g[1])/g[3];if(b-r>.42*b&&X*X+Y*Y<1.3)continue;if(cara){if(V>150)continue;t*=1-ss(100,140,V)}else if(V>150)t*=ss(.03,.12,(b-r)/V);if(t<.03)continue}
   if(R0.g){const d=Math.hypot(bx-c[4],by-c[5])/c[6];R=grad(R0.g,vista>1&&d>.6?.6+(d-.6)*1.8:d)}
   let A,B,k,m=1,w=V;if(V<64&&al>200){let s=2*V,c=2;for(const j of[i-1,i+1,i-W,i+W]){const h=O[j];if(h&&h<80&&Z[j]===1){s+=h;c++}}w=s/c}if(w<14){A=B=R[0];k=0;m=.45+.55*w/14}else if(w<56){A=R[0];B=R[1];k=Math.pow((w-14)/42,.85)}else{A=R[1];B=R[2];k=Math.min(1,(w-56)/64)}
@@ -2130,8 +2158,12 @@ function pegar(px,Z,W,H,K,sp,base,s0){
   if(!al)continue;const t=al/(paso*paso*255);r/=al;g/=al;bb/=al;const p=i*4,ab=px[p+3]/255,oa=t+ab*(1-t);px[p]=(r*t+px[p]*ab*(1-t))/oa;px[p+1]=(g*t+px[p+1]*ab*(1-t))/oa;px[p+2]=(bb*t+px[p+2]*ab*(1-t))/oa;px[p+3]=oa*255}}
 const BASE=[[[300,110],[300,10],[200,110]],[[460,230],[460,30],[260,230]],[[420,300],[420,100],[220,300]]];
 /* todo junto. F archivo abierto, f cuadro, k lo puesto (conjunto|gorro|lentes|pelo), G/A dibujos del gorro y de los lentes */
-function vestir(px,W,H,F,f,k,G,A){const ks=k.split('|'),C=T[ks[0]],R=PELO[ks[3]];if(!C&&!G&&!A&&!R)return;const e=W/(F.w*2),q=F.P[f],K=[];for(let i=0;i<11;i++)K.push([q[i*2]*e,q[i*2+1]*e]);const Z=zona(px,W,H,F.L[f],F.w,F.h);
- if(R)pelo(px,Z,W,H,K,R,F.vista);if(C){C.W=W;C.tp=F.n===3?.86:.97;/* poses de la forja: la tela de abajo sin raya */pintar(px,Z,C,C.del&&pecho(Z,W,H,K,F.vista));if(C.dec)decorar(px,Z,W,H,K,C,F.vista);if(C.pol)pollera(px,Z,W,H,K,C,F.vista,C.largo)}
+/* donde se juntan dos telas de distinto color, un toque de mezcla para que no se vea el escalón */
+function borde(px,Z,W,H){const I=[],V=[],O=[-1,1,-W,W];for(let y=1;y<H-1;y++)for(let x=1,i=y*W+1;x<W-1;x++,i++){const l=Z[i];if(!l||l===1||l===4||l===10||l===Z[i-1]&&l===Z[i+1]&&l===Z[i-W]&&l===Z[i+W]||px[i*4+3]<250)continue;let n=0,r=0,g=0,b=0,k=0;for(let u=0;u<4;u++){const j=i+O[u],m=Z[j],p=j*4;if(px[p+3]<250||m===1||m===4)continue;if(m!==l)k=1;n++;r+=px[p];g+=px[p+1];b+=px[p+2]}
+ if(!k||n<2)continue;const p=i*4;I.push(p);V.push(px[p]*.56+r/n*.44,px[p+1]*.56+g/n*.44,px[p+2]*.56+b/n*.44)}for(let q=0;q<I.length;q++){const p=I[q];px[p]=V[q*3];px[p+1]=V[q*3+1];px[p+2]=V[q*3+2]}}
+function vestir(px,W,H,F,f,k,G,A){const ks=k.split('|'),C=T[ks[0]],R=PELO[ks[3]];if(!C&&!G&&!A&&!R)return;const e=W/(F.w*2),q=F.P[f],K=[];for(let i=0;i<11;i++)K.push([q[i*2]*e,q[i*2+1]*e]);const Z=zona(px,W,H,F.L[f],F.w,F.h);if(C&&C.dec){if(Z.hay)Z.seg=tramos(F,f,W<200?2:1);F.lg=F.lg||logos(F);const o=F.lg[f];Z.logo=o&&[o[0]*W/F.w,o[1]*W/F.w]}
+ if(R)pelo(px,Z,W,H,K,R,F.vista);if(C){C.W=W;C.tp=F.n===3?.86:.97;/* poses de la forja: la tela de abajo sin raya */pintar(px,Z,C,C.del&&pecho(Z,W,H,K,F.vista));if(C.dec)decorar(px,Z,W,H,K,C,F.vista);if(C.pol)pollera(px,Z,W,H,K,C,F.fal,C.largo)}
+ if(C)borde(px,Z,W,H);
  if(A&&!(A.no&&f>=A.no[0]&&f<=A.no[1]))pegar(px,Z,W,H,K,A,BASE[F.vista],F.n===3);if(G)pegar(px,Z,W,H,K,G,BASE[F.vista],F.n===3)}
 return {abrir,vestir,T,PELO}};
 
@@ -2167,7 +2199,7 @@ const rCorta=o=>{const w=RT.find(x=>x.j&&x.j.o===o);if(w)w.w.postMessage({off:w.
 let RBASE=null;const ropBase=()=>RBASE=RBASE||Promise.all([bajar('kira/anim/idle.webp','blob'),bajar('kira/ropa/chibi_idle.bin','arrayBuffer')]).catch(e=>{RBASE=null;throw e});
 function ropPrep(){if(!ropaOk)return;ropBase().then(([img,bin])=>{if(!RD)return;RQ.push({o:{},fijo:true,si(){},no(){},m:{id:++rId,img,bin,cache:'idle',prep:true}});rSigue()}).catch(()=>{});accs('|gorra|',2).catch(()=>{})}
 function ropSuelta(){RBASE=null;if(RT[0])RT[0].w.postMessage({soltar:1})}
-function vestirLamina(o,k,url,bin,v,m,urg){return (async()=>{const base=m.pri&&bin==='chibi_idle'&&RD;const [img,b]=await(base?ropBase():Promise.all([bajar(url,'blob'),bajar('kira/ropa/'+bin+'.bin','arrayBuffer')]));const acc=await accs(k,v<0?new Uint8Array(b)[1]:v,bin);
+function vestirLamina(o,k,url,bin,v,m,urg){return (async()=>{const base=m.pri&&bin==='chibi_idle'&&RD;const [img,b]=await(base?ropBase():Promise.all([bajar(url,'blob'),bajar('kira/ropa/'+bin+'.bin','arrayBuffer')]));const acc=await accs(k,v<0?new Uint8Array(b)[1]&3:v,bin);
  return new Promise((si,no)=>{RQ[urg?'unshift':'push']({o,si,no,fijo:!!m.pri,m:{...m,id:++rId,img,bin:b,k,acc,cache:base?'idle':''}});rSigue()})})().then(bm=>{if(o.off){bm.close();return}o.bm=bm;o.complete=true;o.naturalWidth=bm.width},e=>{if(o.off)return;
  /* si algo falla, se ve con la ropa de siempre */o.err=String(e);const im=new Image();im.onload=()=>{o.bm=im;o.complete=true;o.naturalWidth=im.naturalWidth};im.src=url})}
 /* miniatura de un ejercicio */
@@ -4325,7 +4357,7 @@ const SPG={
   +plusCaja()
   +caja('Aplicación',fila('color','Colores',`${(THEMES[S.th]||THEMES.azul)[0]} · fondo ${(BGS[S.bgm]||BGS.dark)[0].toLowerCase()}`)+fila('aviso','Avisos y sonido',N?(S.notif?'Te aviso a las '+hh:'Recordatorio apagado'):S.beep?'Sonido activado':'Sonido apagado')+fila('kira','Kira',S.kira===false?'Oculta':S.kvoz===false?'Visible, sin voz':'Visible, con voz'))
   +caja('Ayuda',fila('info','Cómo funciona','Cuándo subir el peso y qué cambia cada semana')+fila('datos','Mis datos','Guardar una copia, restaurar o borrar'))
-  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 9.0</p>'},
+  +'<p class="tag ajp">Si tenés una lesión o un problema de salud, consultá a un médico antes de empezar.<br>La Forja de Kira 9.1</p>'},
  cuenta:()=>accOn()?accBox():(SP='',SPG['']()),
  plan:()=>caja('',[['Dónde entrenás',lugS()],['Días',diasS()],...(S.mode==='custom'?[['Rutina','Personalizada']]:[['Duración',LENS[S.len].n],['Objetivo',GOALS[S.goal].n]])].map(([a,b])=>`<div class="ajf ajd"><span>${a}</span><b>${b}</b></div>`).join(''))
   +'<button class="btn" id="redo2">Cambiar mi plan</button><button class="btn sec ajr" id="reset">Empezar de cero</button><p class="tag ajp">Empezar de cero borra tu plan. Tus entrenamientos y tus récords no se borran.</p>',
